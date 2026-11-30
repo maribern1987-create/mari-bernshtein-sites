@@ -33,7 +33,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) {
   overflow: hidden !important;
   text-align: left !important;
   text-decoration: none !important;
-  border: 1px solid #bbaba126 !important;
+  border: 0 !important;
   border-radius: 5px !important;
   background: var(--paper, #f8ede5) !important;
   color: #452d3e !important;

@@ -258,7 +258,7 @@ body.concept-mari #app:has(.home-scene) {
     content: "";
     position: absolute;
     inset: -309.406px 0 0 51.47px;
-    background: url("assets/hero-wave-rise.svg") left top / max(100%, 1739.61px) 100% no-repeat;
+    background: url("assets/hero-wave-rise.svg?v=ab05891c6f99") left top / max(100%, 1739.61px) 100% no-repeat;
     mask-image: linear-gradient(black calc(100% - 39.6px), transparent);
   }
   .home-scene::after {
