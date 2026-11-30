@@ -170,7 +170,17 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
 
 }
 
+#HM02 .topic-label-phone {
+  display: none;
+}
+
 @media(max-width:600px) {
+  #HM02 .topic-label-wide {
+    display: none;
+  }
+  #HM02 .topic-label-phone {
+    display: inline;
+  }
   body.concept-mari .main #HM02 {
     padding-top: 12px !important;
     padding-bottom: 24px !important;
