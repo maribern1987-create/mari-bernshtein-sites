@@ -228,20 +228,38 @@ body.concept-mari #app:has(.home-scene) {
     background-image: url("assets/hero-left-continuation.webp");
     background-position: right top;
   }
-  /* Let the page paper cross the old image boundary below the upholstered edge. */
+  /* Hand the original sheet to its continuation at column 665. Both pieces
+     use the same scale as the centre of the 724px, one-pixel-sliced artwork. */
+  .home-scene .scene-top::after {
+    clip-path: inset(0 128.53px 0 0);
+  }
   .home-scene .scene-paper-join {
     display: block;
     content: "";
     position: absolute;
     z-index: 6;
-    top: 500px;
-    left: calc(50% + 800px - 180px);
+    top: 315.844px;
+    left: calc(50% + 620px);
     right: 0;
+    height: 565.734px;
+    pointer-events: none;
+  }
+  .home-scene .scene-paper-join::before {
+    content: "";
+    position: absolute;
+    inset: 184.156px 0 auto;
     height: 380px;
     background: url("assets/hero-paper-join.svg") left top / max(100%, 1180px) 100% no-repeat;
     mask-image: linear-gradient(to right, transparent, black 150px),
                 linear-gradient(to bottom, black 76%, transparent 98%);
     mask-composite: intersect;
+  }
+  .home-scene .scene-paper-join::after {
+    content: "";
+    position: absolute;
+    inset: -309.406px 0 0 51.47px;
+    background: url("assets/hero-wave-rise.svg") left top / max(100%, 1739.61px) 100% no-repeat;
+    mask-image: linear-gradient(black calc(100% - 39.6px), transparent);
   }
   .home-scene::after {
     /* Close the fractional-pixel gap above the backdrop, chair and paper edge. */
