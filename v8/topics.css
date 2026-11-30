@@ -260,6 +260,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   }
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) {
     background-image: none !important;
+    background-color: rgb(174 100 50 / 5.5%) !important;
     grid-template-columns: minmax(0,52%) 1fr !important;
     height: auto !important;
     min-height: 116px !important;
@@ -284,6 +285,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     width: auto !important;
     overflow: hidden !important;
     z-index: 0 !important;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 8%) 8%, rgb(0 0 0 / 42%) 19%, rgb(0 0 0 / 84%) 29%, black 36%);
   }
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) .topic-scene-frame {
     position: absolute !important;
