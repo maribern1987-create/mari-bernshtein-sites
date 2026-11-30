@@ -194,6 +194,50 @@ body.concept-mari #app:has(.home-scene) {
   background: url("assets/reference-paper-body.webp") top center / var(--scene-width) 100% no-repeat;
   mask-image: linear-gradient(transparent, black 28px);
 }
+.home-scene .scene-gutters { display: none; }
+@media (min-width: 1600px) {
+  .home-scene .scene-top {
+    background: url("assets/reference-paper-margins.webp") center top / 4800px 100% no-repeat;
+  }
+  .home-scene .scene-top::after, .home-scene .scene-wash {
+    --paper-lap: 121.55px;
+    inset-inline: 0;
+    width: 1600px;
+    margin-inline: auto;
+    height: 565.74px;
+    border-image: var(--art-layer) 0 1 fill / 0 stretch;
+    background: none;
+  }
+}
+@media (width > 1600px) {
+  /* Only the outer tracks extend the original, fixed-width composition. */
+  .home-scene .scene-gutters {
+    display: grid;
+    grid-template-columns: 1fr 1600px 1fr;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 860px;
+    pointer-events: none;
+  }
+  .home-scene .scene-gutters::before, .home-scene .scene-gutters::after {
+    content: "";
+    background-repeat: no-repeat;
+    background-size: max(100%, 1000px) 860px;
+  }
+  .home-scene .scene-gutters::before {
+    background-image: url("assets/hero-left-continuation.webp");
+    background-position: right top;
+  }
+  .home-scene .scene-gutters::after {
+    grid-column: 3;
+    background-image: url("assets/hero-right-continuation.webp");
+    background-position: left top;
+  }
+  .home-scene .scene-paper::before {
+    background-image: url("assets/reference-paper-body.webp"), url("assets/reference-body-margins.webp");
+    background-size: var(--scene-width) 100%, 4800px 100%;
+  }
+}
 body.concept-mari:has(.home-scene) .site-header {
   background: color-mix(in srgb, var(--paper) calc(100% * var(--hero-header-cover, 0)), transparent);
   border-color: transparent;
@@ -244,27 +288,18 @@ body.concept-mari #HM01 .principles li { border-color: #ac817558; }
   body.concept-mari #HM01 .hero-story { translate: 0 -5.5px; }
 }
 @media (min-width: 901px) {
-  body.concept-mari #app:has(.home-scene) { --scene-width: 100%; }
-  .home-scene .scene-top {
-    background: #fcf1eb url("assets/hero-wide-watercolor.webp") center top / cover no-repeat;
+  .home-scene {
+    /* Approved seated crop, shared by the photograph and its backdrop. */
+    --desktop-portrait-width: 87%;
   }
-  .home-scene .scene-top::after {
-    --art-layer: url("assets/reference-watercolor-edge-wide.webp");
-  }
-  .home-scene .scene-wash { display: none; }
   .home-scene .scene-backdrop {
-    /* The return overlaps the original backrest at its photographed slope. */
-    background: url("assets/hero-chair-return.webp") 88.5vw 25.97vw / 11.7vw auto no-repeat;
+    background: url("assets/hero-mari-20261127.webp?v=c2f488f79e5d") top right / var(--desktop-portrait-width) auto no-repeat,
+                url("assets/hero-mari-20261127.webp?v=c2f488f79e5d") top center / 100% auto no-repeat;
   }
-  .home-scene .scene-backdrop::after { content: none; }
-  .home-scene .scene-person img {
-    width: 87%;
-    margin-inline: 3% auto;
-    mask-image: url("assets/mobile-portrait-mask-v2.png"), linear-gradient(to right, #000 98.3%, transparent 100%);
-    mask-position: top center, left top;
-    mask-size: 100% 100%, 100% 100%;
-    mask-repeat: no-repeat;
-    mask-composite: intersect;
+  .home-scene .portrait-wrap img {
+    width: var(--desktop-portrait-width);
+    margin-left: auto;
+    mask: url("assets/mobile-portrait-mask-v2.png") top center / 100% 100% no-repeat;
   }
   html:not([data-compact-header]) body.concept-mari #app:has(.home-scene) .site-header .mari-signature .header-profession {
     align-self: flex-start;

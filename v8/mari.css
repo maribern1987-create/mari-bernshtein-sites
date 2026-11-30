@@ -126,28 +126,3 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card::after,
   -webkit-mask: var(--outward-arrow) center / contain no-repeat;
   mask: var(--outward-arrow) center / contain no-repeat;
 }
-
-@media (min-width: 1440px) {
-  body.concept-mari #app:has(.home-scene) {
-    --mari-pad: 5.25vw;
-  }
-  body.concept-mari #app .main :is(#HM02, #HM07_TEXT, #HM07_VIDEO) {
-    padding-inline: var(--mari-pad);
-  }
-  body.concept-mari #app .main :is(#HM02, #HM07_TEXT, #HM07_VIDEO) > .inside {
-    width: 100%;
-    max-width: none;
-  }
-}
-@media (min-width: 1600px) {
-  html body.concept-mari #app:has(.home-scene) .site-header .header-inner {
-    max-width: none;
-    padding-inline: var(--mari-pad);
-  }
-  body.concept-mari #app #HM01 :is(.mari-hero, .principles) {
-    width: 100%;
-  }
-  body.concept-mari #app #HM01 .hero-story {
-    max-width: min(43vw, 92ch);
-  }
-}
