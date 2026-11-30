@@ -104,7 +104,7 @@ function topicCards(homeOnly = false) {
     const content = `<span class="topic-copy">
       <span class="topic-number" aria-hidden="true">&nbsp;</span>
       <strong>${esc(topic.label)}</strong><span class="sr-topic-hint">${esc(topic.hint)}</span>
-    </span><span class="topic-plate" aria-hidden="true" style="filter:url(#hm02-soft-daylight)"><picture class="topic-scene-frame">
+    </span><span class="topic-plate" aria-hidden="true" style="filter:url(#hm02-light-paper)"><picture class="topic-scene-frame">
       <source media="(min-width:601px)" srcset="assets/topics/scenes/${scene}?v=27e91a4be24a">
       <img class="topic-scene" alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1008" height="333" loading="lazy" decoding="async" onload="this.parentNode.classList.toggle('ready', !this.currentSrc.startsWith('data:'))">
     </picture></span>`;
@@ -114,17 +114,17 @@ function topicCards(homeOnly = false) {
     const target = esc(topic.target);
     return `<a class="topic-card" href="#${target}" data-page="${target}">${content}</a>`;
   });
-  const daylight = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-    <filter id="hm02-soft-daylight" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values=".86"/>
+  const lightPaper = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <filter id="hm02-light-paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values=".75"/>
       <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.0727 0.3294 0.5843 0.8065 0.9888"/>
-        <feFuncG type="table" tableValues="0.0706 0.3255 0.5804 0.8039 0.9882"/>
-        <feFuncB type="table" tableValues="0.0684 0.3216 0.5765 0.8014 0.9876"/>
+        <feFuncR type="table" tableValues="0.1359 0.4314 0.6745 0.8704 0.9900"/>
+        <feFuncG type="table" tableValues="0.1294 0.4196 0.6627 0.8627 0.9882"/>
+        <feFuncB type="table" tableValues="0.1229 0.4078 0.6510 0.8551 0.9865"/>
       </feComponentTransfer>
     </filter>
   </defs></svg>`;
-  return daylight + `<div class="topic-grid home-topic-grid">${cards.join('')}</div>`;
+  return lightPaper + `<div class="topic-grid home-topic-grid">${cards.join('')}</div>`;
 }
 function topicCollection(id){const c=D.topic_collections[id],extras=D.topic_sections[id]||[];const intro={TG_REL:'Когда хочется близости, но в отношениях снова больно, одиноко или трудно быть собой.',TG_WORK:'Когда есть желания и способности, но двигаться к своему делу, доходу или цели почему-то не получается.',TG_SELF:'Когда хочется меньше сомневаться в себе, свободнее говорить о своём и спокойнее относиться к чужой оценке.',TG_PARENT:'О ваших отношениях с матерью и отцом: как отделяться, выбирать свою жизнь и оставаться собой рядом с родителями.',TG_CHILD:'О ваших переживаниях в отношениях с детьми: в том числе когда ребёнок взрослеет и начинает жить отдельно.',TG_EMO:'Когда трудно понять, что с вами происходит, пережить потерю или снова почувствовать опору и направление.',TG_ANX:'Когда тревога отнимает силы, трудно расслабиться или страшно снова пережить паническую атаку.',TG_FEAR:'Когда конкретный страх начинает решать за вас: куда пойти, от чего отказаться и чего избегать.',TG_BODY:'Когда переживания отражаются на отношении к телу, еде и привычкам.'}[id];return `<p class="lead">${intro}</p><div class="topic-grid">${c.topics.map(i=>pageLink(i,undefined,'topic-card')).join('')}</div>${extras.map(x=>`<section class="topic-subsection" id="${x.id}"><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p>${x.link?pageLink(x.link,'Подробнее о личных границах →'):''}</section>`).join('')}${c.related.length?`<h2>Это может быть связано</h2><div class="related-links">${c.related.map(i=>pageLink(i)).join('')}</div>`:''}<div class="actions">${bookButton()}${pageLink('TOPICS','Все темы терапии','button quiet')}</div>`;}
 function requestGuide(){return `<p class="lead">Не нужно заранее знать, как называется ваша проблема. Можно начать с того, что сейчас тяжело.</p><h2>С чего можно начать</h2><p>«Я устала тревожиться», «снова выбираю отношения, в которых больно», «хочу большего, но не могу сдвинуться». Даже одной такой фразы достаточно, чтобы начать разбираться вместе.</p><h2>А если всё перепутано?</h2><p>Отношения, работа, тело и самооценка часто связаны между собой. Не нужно выбирать одну тему навсегда: сначала посмотрим, что беспокоит сильнее всего.</p><h2>Запрос может меняться</h2><p>Иногда в процессе становится яснее, что именно болит и чего вам хочется. Мы можем вернуться к цели, обсудить новое понимание и изменить направление работы.</p><div class="actions">${pageLink('TOPICS','Найти близкую тему','button quiet')}${discussButton()}</div>`;}
