@@ -23,13 +23,9 @@ body.concept-mari .main #HM03 .intro-copy h2 {
   font: 700 clamp(32px, 3.45vw, 50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
   margin: 0 0 .45em;
 }
-body.concept-mari .main #HM03 .intro-copy blockquote {
-  margin: 0 0 .65em;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #493547;
-  font: 500 clamp(20px, 1.8vw, 27px)/1.23 "Cormorant Garamond",Georgia,serif;
+body.concept-mari .main #HM03 .intro-copy p {
+  margin: 0 0 .72em;
+  font: 400 clamp(15px, 1.15vw, 18px)/1.48 Manrope,Arial,sans-serif;
 }
 .intro-copy .intro-autograph {
   display: block;
@@ -64,7 +60,7 @@ body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play::aft
   pointer-events: none;
   background: var(--intro-cover) center / contain no-repeat;
   transform: translateY(-6%);
-  mask-image: radial-gradient(ellipse 15% 10% at 15% 57%, black 96%, transparent),
+  mask-image: radial-gradient(ellipse 21% 13% at 15% 57%, black 62%, transparent),
               linear-gradient(90deg, transparent, black 5%, black 57%, transparent 59%),
               linear-gradient(transparent 25%, black 31%, black 57%, transparent 61%);
   mask-composite: add, intersect;
@@ -104,11 +100,11 @@ body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play 
   stroke: #fff6ed;
   stroke-width: .8;
 }
-@media (min-width: 901px) and (max-width: 1050px) {
+@media (min-width: 960px) and (max-width: 1180px) {
   .home-introduction { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
   .intro-copy .intro-autograph { width: 265px; }
 }
-@media (max-width: 900px) {
+@media (width < 960px) {
   .home-introduction {
     grid-template-columns: minmax(0, 1fr);
     gap: 15px;
