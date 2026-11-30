@@ -61,17 +61,12 @@ body.concept-mari:has(.main > #HM01) .main :is(h1,h2,h3,p,li,strong,span,a:not(.
   color: var(--watercolor-ink) !important;
 }
 /* These existing surfaces remain dark and keep their white foreground. */
-body.concept-mari:has(.main > #HM01) .main .topic-card :is(strong,span) { color: #fffaf5 !important; }
+body.concept-mari:has(.main > #HM01) .main .topic-card:not(#HM02 .home-topic-grid .topic-card) :is(strong,span) { color: #fffaf5 !important; }
 body.concept-mari:has(.main > #HM01) .main :is(#HM03 .wire-player, #HM07_VIDEO .wire-player, .intro-play, #HM_WHY .appeal) :is(h1,h2,h3,p,li,strong,span,a:not(.button),.small,.muted) {
   color: #fffaf5 !important;
 }
 body.concept-mari:has(.main > #HM01) .main #HM06 .format-table thead th { color: #fffaf5 !important; }
 body.concept-mari:has(.main > #HM01) .main #HM06 .format-table thead th :is(span,strong) { color: inherit !important; }
-/* Contrast for the dark topic tiles and the light footer introduced by this skin. */
-body.concept-mari:has(.main > #HM01) .main #HM02 .home-topic-grid > .topic-card,
-body.concept-mari:has(.main > #HM01) .main #HM02 .home-topic-grid > .topic-card :is(strong,span) {
-  color: #fffaf5 !important;
-}
 body.concept-mari:has(.main > #HM01) .footer :is(h2,h3,p,li,a,span,strong,.small,.muted) {
   color: var(--watercolor-ink) !important;
 }
