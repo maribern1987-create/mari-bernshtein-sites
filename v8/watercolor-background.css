@@ -242,23 +242,20 @@ body.concept-mari #app:has(.home-scene) {
                 linear-gradient(to bottom, black 93%, transparent);
     mask-composite: intersect;
   }
-  /* Softly blend the real chair/wave contour by blurring a duplicate of the artwork. */
+  /* This crop spans both sides of the original 1600px composition. */
   .home-scene::before {
-    --join-overlap: 9px;
-    --right-wave-haze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='860' viewBox='0 0 1000 860'%3E%3Cdefs%3E%3Cfilter id='soft' x='-8%25' y='-8%25' width='116%25' height='116%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-15 677 C55 646 145 635 225 627 S345 634 425 622 S590 600 730 575 S890 548 1020 512' fill='none' stroke='white' stroke-width='38' stroke-linecap='round' filter='url(%23soft)'/%3E%3C/svg%3E");
     content: "";
-    display: block;
     position: absolute;
     z-index: 5;
-    left: calc(50% + 800px - var(--join-overlap));
-    right: 0;
-    top: 0;
-    height: 860px;
+    left: calc(50% + 800px - 112px);
+    top: 310px;
+    width: 576px;
+    height: 432px;
     pointer-events: none;
-    background: url("assets/hero-right-continuation-wave.webp") left top / max(100%, 1000px) 860px no-repeat;
-    mask: var(--right-wave-haze) left top / max(100%, 1000px) 860px no-repeat, linear-gradient(to right, transparent, black 28px);
+    background: url("assets/hero-chair-contour.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 68px, black 75%, transparent),
+                linear-gradient(to bottom, transparent, black 58px, black 87%, transparent);
     mask-composite: intersect;
-    filter: blur(7px);
   }
   .home-scene .scene-paper::before {
     background-image: url("assets/reference-paper-body.webp"), url("assets/reference-body-margins.webp");
