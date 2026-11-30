@@ -315,10 +315,9 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) .topic-number {
     display: none !important;
   }
-  /* Preserve the full mirror, stand and contact shadow in scene 08. This
-     hidden in-flow cell gives only card 8 enough height for the 3:1 source;
-     the copy shares its row, so the grid columns and visible scene stay whole. */
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(8)::before {
+  /* Keep the 3:1 scenes for the bowl and mirror tall enough to avoid clipping
+     their edges. The invisible cell shares its row with the copy. */
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:is(:nth-child(6),:nth-child(8))::before {
     content: "" !important;
     display: block !important;
     position: relative !important;
@@ -331,7 +330,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     pointer-events: none !important;
     background: none !important;
   }
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(8) .topic-copy {
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:is(:nth-child(6),:nth-child(8)) .topic-copy {
     grid-column: 1 !important;
     grid-row: 1 !important;
   }
@@ -340,22 +339,5 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
 @media (min-width:601px) and (max-width:900px) {
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) {
     min-height: clamp(140px, 16.5vw, 148px) !important;
-  }
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(6)::before {
-    content: "" !important;
-    display: block !important;
-    position: relative !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-    width: calc(100% + 18px) !important;
-    margin: 0 0 0 -18px !important;
-    aspect-ratio: 3 / 1 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    background: none !important;
-  }
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(6) .topic-copy {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
   }
 }
