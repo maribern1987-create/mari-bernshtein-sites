@@ -4,8 +4,7 @@ body.concept-mari .main #HM02 h2 {
   width: 100% !important;
   text-align: left !important;
   margin: 0 0 12px !important;
-  font-size: 34px !important;
-  line-height: 1.12 !important;
+  font: 700 clamp(36px,3.45vw,50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif !important;
   color: #452d3e !important;
   -webkit-text-fill-color: #452d3e !important;
 }
@@ -91,7 +90,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-c
   color: #452d3e !important;
   -webkit-text-fill-color: #452d3e !important;
   opacity: 1 !important;
-  font: 600 clamp(19px,1.55vw,24px)/1.12 "Cormorant Garamond",Georgia,serif !important;
+  font: 700 clamp(20px,1.7vw,26px)/1.12 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif !important;
 }
 
 body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-copy>span:last-child {
@@ -151,24 +150,25 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-c
     mix-blend-mode: soft-light;
     opacity: .85;
   }
-  body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(:nth-child(3), :nth-child(4), :nth-child(9)) {
-    grid-template-columns: minmax(0,1fr) 49% !important;
+  #HM02 .topic-card:nth-child(1) { --art-width: 46%; --art-height: 132cqh; }
+  #HM02 .topic-card:nth-child(3) { --art-width: 52%; --art-height: 120cqh; }
+  #HM02 .topic-card:nth-child(4) { --art-width: 49%; --art-height: 168cqh; }
+  #HM02 .topic-card:nth-child(9) { --art-width: 51%; --art-height: 168cqh; }
+  body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(9)) {
+    grid-template-columns: minmax(0,1fr) var(--art-width) !important;
   }
-  #HM02 .topic-card:is(:nth-child(3), :nth-child(4), :nth-child(9)) .topic-plate {
-    width: 49%;
+  #HM02 .topic-card:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(9)) .topic-plate {
+    width: var(--art-width);
     right: 2px;
     overflow: hidden;
   }
-  /* The two draped subjects fill the middle of a transparent square. */
-  #HM02 .topic-card:is(:nth-child(3), :nth-child(4), :nth-child(9)) .topic-motif {
+  /* Size the visible still life, allowing for the transparent margins in its tile. */
+  #HM02 .topic-card:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(9)) .topic-motif {
     position: absolute;
-    width: min(100cqw, 168cqh);
+    width: min(100cqw, var(--art-height));
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-  }
-  #HM02 .topic-card:nth-child(3) .topic-motif {
-    width: min(100cqw, 116cqh);
   }
   #HM02 .topic-card:not(:nth-child(3), :nth-child(4), :nth-child(9)) .topic-motif {
     filter: sepia(.14) saturate(1.08) brightness(1.035) drop-shadow(2px 3px 2px #6e4e4633);
@@ -283,7 +283,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     border: 0 !important;
   }
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-copy strong {
-    font-size: 18px !important;
+    font-size: 20px !important;
     line-height: 1.18 !important;
   }
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n)::after {

@@ -1,0 +1,26 @@
+/* Desktop pinned header treatment; intentionally gated to the scrolled home header. */
+@media (min-width: 901px) {
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .header-inner {
+    --signature-width: clamp(205px, calc(32.4vw - 86.8px), 340px);
+    min-height: 82px;
+    padding-block: 9px;
+    background-image:
+      linear-gradient(90deg, rgb(252 243 239 / 90%), rgb(252 243 239 / 76%)),
+      url("assets/watercolor-page-cycle.webp");
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .mari-signature .header-profession {
+    font-size: clamp(13px, 1.15vw, 18px);
+  }
+
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header :is(.header-book, #menu-toggle) {
+    min-height: 48px;
+    padding: 10px clamp(16px, 1.3vw, 22px);
+    font-size: 16px;
+  }
+}
+
+
