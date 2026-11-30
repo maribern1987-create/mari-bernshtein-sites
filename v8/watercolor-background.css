@@ -210,7 +210,7 @@ body.concept-mari #app:has(.home-scene) {
   }
 }
 @media (width > 1600px) {
-  /* Only the outer tracks extend the original, fixed-width composition. */
+  /* The original scene stays centered. Each continuation is anchored at its join. */
   .home-scene .scene-gutters {
     display: grid;
     grid-template-columns: 1fr 1600px 1fr;
@@ -219,7 +219,7 @@ body.concept-mari #app:has(.home-scene) {
     height: 860px;
     pointer-events: none;
   }
-  .home-scene .scene-gutters::before, .home-scene .scene-gutters::after {
+  .home-scene .scene-gutters::before {
     content: "";
     background-repeat: no-repeat;
     background-size: max(100%, 1000px) 860px;
@@ -228,10 +228,19 @@ body.concept-mari #app:has(.home-scene) {
     background-image: url("assets/hero-left-continuation.webp");
     background-position: right top;
   }
-  .home-scene .scene-gutters::after {
-    grid-column: 3;
-    background-image: url("assets/hero-right-continuation.webp");
-    background-position: left top;
+  .home-scene::after {
+    /* Close the fractional-pixel gap above the backdrop, chair and paper edge. */
+    --join-overlap: 9px;
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto calc(50% + 800px - var(--join-overlap));
+    height: 860px;
+    pointer-events: none;
+    background: url("assets/hero-right-continuation.webp") left top / max(100%, 1000px) 860px no-repeat;
+    mask-image: linear-gradient(to right, transparent, black var(--join-overlap)),
+                linear-gradient(to bottom, black 93%, transparent);
+    mask-composite: intersect;
   }
   .home-scene .scene-paper::before {
     background-image: url("assets/reference-paper-body.webp"), url("assets/reference-body-margins.webp");
