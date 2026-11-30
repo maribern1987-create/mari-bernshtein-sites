@@ -174,6 +174,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 {
     padding-top: 12px !important;
     padding-bottom: 24px !important;
+    padding-inline: 0 !important;
     position: relative;
     isolation: isolate;
   }
@@ -185,10 +186,15 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     pointer-events: none;
     background: linear-gradient(to bottom, #fdf4ed70, #fdf4edea 12%, #fdf4ede8 85%, #fdf4ed38);
   }
+  body.concept-mari .main #HM02 > .inside {
+    width: 85% !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
   body.concept-mari .main #HM02 h2 {
-    font-size: clamp(26px, 8.4vw, 34px) !important;
+    font-size: clamp(25px, 8.35vw, 36px) !important;
     line-height: 1.1 !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 12px !important;
   }
   body.concept-mari .main #HM02 .home-topic-grid {
     grid-template-columns: 1fr !important;
@@ -198,8 +204,9 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) {
     grid-template-columns: minmax(0,1fr) 24px !important;
     gap: 6px !important;
-    min-height: 44px !important;
-    padding: 5px 4px !important;
+    min-height: 36px !important;
+    align-items: center !important;
+    padding: 7px 0 !important;
     border: 0 !important;
     border-bottom: 1px solid #ddc5c2 !important;
     border-radius: 0 !important;
@@ -210,6 +217,9 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-copy {
     gap: 0 !important;
     padding: 0 !important;
+  }
+  body.concept-mari .main #HM02 .home-topic-grid>.topic-card:last-child {
+    border-bottom: 0 !important;
   }
   #HM02 .topic-plate,
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-number,body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-scene {
@@ -227,23 +237,23 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     border: 0 !important;
   }
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-copy strong {
-    font-size: 20px !important;
+    font-size: clamp(17px, 4.85vw, 21px) !important;
     line-height: 1.18 !important;
   }
   body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n)::after {
     content: "→" !important;
     mask: none !important;
     background: none !important;
-    right: 4px !important;
+    right: 0 !important;
     top: 50% !important;
     bottom: auto !important;
     width: auto !important;
     height: auto !important;
     border: 0 !important;
     transform: translateY(-52%) !important;
-    font: 400 17px/1 Arial,sans-serif !important;
-    color: #b56c5f !important;
-    -webkit-text-fill-color: #b56c5f !important;
+    font: 400 22px/1 Arial,sans-serif !important;
+    color: #b65f48 !important;
+    -webkit-text-fill-color: #b65f48 !important;
   }
 }
 

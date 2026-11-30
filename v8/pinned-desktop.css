@@ -12,6 +12,10 @@
     background-repeat: no-repeat;
   }
 
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .mari-signature {
+    column-gap: clamp(16px, 1.5vw, 26px);
+  }
+
   html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .mari-signature .header-profession {
     font-size: clamp(13px, 1.15vw, 18px);
   }
