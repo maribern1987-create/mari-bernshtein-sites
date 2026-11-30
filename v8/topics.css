@@ -149,9 +149,9 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-c
     background-size: 300% 300%;
     background-position: calc(var(--column) * 50%) calc(var(--row) * 50%);
     mask-image: linear-gradient(100deg, transparent 5%, #0002 33%, #000c 67%, #000 89%);
-    filter: grayscale(1);
-    mix-blend-mode: soft-light;
-    opacity: .85;
+    /* Keep the photographed light and shadows in the card's approved hues. */
+    mix-blend-mode: luminosity;
+    opacity: .82;
   }
   #HM02 .topic-card:nth-child(1) { --art-width: 48%; --art-height: 132cqh; }
   #HM02 .topic-card:nth-child(3) { --art-width: 54%; --art-height: 120cqh; }
