@@ -341,4 +341,21 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) {
     min-height: clamp(140px, 16.5vw, 148px) !important;
   }
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(6)::before {
+    content: "" !important;
+    display: block !important;
+    position: relative !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    width: calc(100% + 18px) !important;
+    margin: 0 0 0 -18px !important;
+    aspect-ratio: 3 / 1 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    background: none !important;
+  }
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(6) .topic-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
 }
