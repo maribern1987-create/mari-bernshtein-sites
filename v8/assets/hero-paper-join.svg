@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="380" viewBox="0 0 1180 380" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fcf1ea"/>
+      <stop offset=".48" stop-color="#fbefe9"/>
+      <stop offset=".69" stop-color="#f8ece5"/>
+      <stop offset="1" stop-color="#f6e8df"/>
+    </linearGradient>
+    <filter id="feather" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <mask id="below-wave" maskUnits="userSpaceOnUse" x="0" y="0" width="1180" height="380">
+      <path d="M-50 249 C32 231 103 205 180 177 S328 140 408 134 S520 146 606 130 S775 109 910 82 S1070 55 1240 20 V430 H-50Z" fill="white" filter="url(#feather)"/>
+    </mask>
+  </defs>
+  <path fill="url(#paper)" mask="url(#below-wave)" d="M0 0h1180v380H0z"/>
+</svg>

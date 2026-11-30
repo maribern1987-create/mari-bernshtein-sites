@@ -194,7 +194,7 @@ body.concept-mari #app:has(.home-scene) {
   background: url("assets/reference-paper-body.webp") top center / var(--scene-width) 100% no-repeat;
   mask-image: linear-gradient(transparent, black 28px);
 }
-.home-scene .scene-gutters { display: none; }
+.home-scene .scene-gutters, .home-scene .scene-paper-join { display: none; }
 @media (min-width: 1600px) {
   .home-scene .scene-top {
     background: url("assets/reference-paper-margins.webp") center top / 4800px 100% no-repeat;
@@ -228,6 +228,21 @@ body.concept-mari #app:has(.home-scene) {
     background-image: url("assets/hero-left-continuation.webp");
     background-position: right top;
   }
+  /* Let the page paper cross the old image boundary below the upholstered edge. */
+  .home-scene .scene-paper-join {
+    display: block;
+    content: "";
+    position: absolute;
+    z-index: 6;
+    top: 500px;
+    left: calc(50% + 800px - 180px);
+    right: 0;
+    height: 380px;
+    background: url("assets/hero-paper-join.svg") left top / max(100%, 1180px) 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 150px),
+                linear-gradient(to bottom, black 76%, transparent 98%);
+    mask-composite: intersect;
+  }
   .home-scene::after {
     /* Close the fractional-pixel gap above the backdrop, chair and paper edge. */
     --join-overlap: 9px;
@@ -239,7 +254,7 @@ body.concept-mari #app:has(.home-scene) {
     pointer-events: none;
     background: url("assets/hero-right-continuation-wave.webp") left top / max(100%, 1000px) 860px no-repeat;
     mask-image: linear-gradient(to right, transparent, black var(--join-overlap)),
-                linear-gradient(to bottom, black 93%, transparent);
+                linear-gradient(to bottom, black 79%, transparent 93%);
     mask-composite: intersect;
   }
   /* This crop spans both sides of the original 1600px composition. */
