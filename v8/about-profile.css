@@ -1,0 +1,69 @@
+body.concept-mari .main .subpage:has(.about-profile) {
+  max-width: 1080px;
+}
+
+body.concept-mari .main .about-profile {
+  color: #413940;
+  font: 400 17px/1.68 Manrope, Arial, sans-serif;
+}
+
+.about-profile-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+body.concept-mari .main .about-profile-photo { margin: 0; }
+.about-profile-body { max-width: 70ch; margin: 24px auto 0; }
+
+body.concept-mari .main .about-profile-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  filter: saturate(.88) contrast(.96) sepia(.075);
+}
+
+body.concept-mari .main .about-profile-text p {
+  margin: 0 0 17px;
+  max-width: 74ch;
+}
+
+body.concept-mari .main .about-profile-video {
+  clear: both;
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+body.concept-mari .main .about-profile-video .intro-film {
+  width: min(100%, 530px);
+  margin-inline: auto;
+}
+
+body.concept-mari .main .about-profile-video .intro-frame,
+body.concept-mari .main .about-profile-video .intro-local-frame {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+body.concept-mari .main .about-profile-actions {
+  clear: both;
+  justify-content: center;
+  padding-block: 28px 6px;
+}
+
+@media (max-width: 680px) {
+  .about-profile-opening { grid-template-columns: 1fr; gap: 18px; }
+  body.concept-mari .main .about-profile {
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  body.concept-mari .main .about-profile-photo {
+    width: min(100%, 360px);
+    margin: 0 auto;
+  }
+
+  body.concept-mari .main .about-profile-text p {
+    margin-bottom: 12px;
+  }
+}

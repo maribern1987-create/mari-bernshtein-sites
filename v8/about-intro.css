@@ -1,0 +1,122 @@
+/* Keep the topics and introduction on the same sheet of paper. */
+body.concept-mari .main #HM02 {
+  padding-bottom: 0 !important;
+}
+body.concept-mari .main #HM03 {
+  padding-top: clamp(16px, 2vw, 30px) !important;
+}
+body.concept-mari .main #HM03[tabindex="-1"]:focus { outline: none; }
+body.concept-mari .main #HM03 > .inside {
+  width: 100%;
+  max-width: 1320px;
+}
+.home-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  margin-inline: auto;
+}
+.home-introduction .intro-film { margin: 0; }
+.home-introduction .intro-copy { min-width: 0; max-width: 590px; }
+body.concept-mari .main #HM03 .intro-copy h2 {
+  font: 700 clamp(32px, 3.45vw, 50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+  margin: 0 0 .45em;
+}
+body.concept-mari .main #HM03 .intro-copy blockquote {
+  margin: 0 0 .65em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #493547;
+  font: 500 clamp(20px, 1.8vw, 27px)/1.23 "Cormorant Garamond",Georgia,serif;
+}
+.intro-copy .intro-autograph {
+  display: block;
+  width: min(81%, 345px);
+  height: auto;
+  margin: 12px 0 16px;
+}
+body.concept-mari #HM03 .intro-copy .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+/* Blend the still frame with the page; remove this treatment during playback. */
+body.concept-mari :is(.home-introduction, .about-profile) .intro-local-frame {
+  background: transparent;
+}
+body.concept-mari :is(.home-introduction, .about-profile) .intro-local-frame:has(.intro-local-play:not([hidden])) video {
+  visibility: hidden;
+}
+body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play > .intro-cover-art {
+  height: 100%;
+  border-radius: 5px;
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 92%) 3.5%, black 7%);
+}
+/* The approved poster has baked-in lettering. Lift just its paper-and-type
+   area to clear the central control, leaving the portrait in place. */
+body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--intro-cover) center / contain no-repeat;
+  transform: translateY(-6%);
+  mask-image: radial-gradient(ellipse 15% 10% at 15% 57%, black 96%, transparent),
+              linear-gradient(90deg, transparent, black 5%, black 57%, transparent 59%),
+              linear-gradient(transparent 25%, black 31%, black 57%, transparent 61%);
+  mask-composite: add, intersect;
+}
+body.concept-mari :is(.home-introduction, .subpage) .intro-local-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(94deg, rgb(251 239 227 / 42%), rgb(251 239 227 / 13%) 30%, transparent 58%);
+  mix-blend-mode: soft-light;
+  bottom: auto;
+  height: 100%;
+  border-radius: 5px;
+}
+body.concept-mari :is(.home-introduction, .subpage) .intro-local-frame.has-film-poster .intro-local-play .play-symbol {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  animation: none;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}
+body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play .play-symbol svg {
+  width: clamp(28px, 2.8vw, 42px);
+  height: auto;
+  filter: drop-shadow(0 1px 2px #fff8f1);
+}
+body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play .play-symbol svg path {
+  fill: #54344c;
+  stroke: #fff6ed;
+  stroke-width: .8;
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .home-introduction { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .intro-copy .intro-autograph { width: 265px; }
+}
+@media (max-width: 900px) {
+  .home-introduction {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    max-width: 490px;
+  }
+}
+@media (max-width: 600px) {
+  body.concept-mari .main #HM03 { padding-inline: 7.5%; }
+  body.concept-mari .main #HM03 .intro-copy h2 { font-size: clamp(28px, 8.35vw, 36px); }
+  .intro-copy .intro-autograph { width: min(85%, 290px); }
+}
