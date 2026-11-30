@@ -474,7 +474,15 @@ body.concept-mari #app:has(.home-scene) .header-profession [aria-hidden] {
     line-height: 1.2;
   }
   html:not([data-compact-header]) body.concept-mari #app:has(.home-scene) .site-header .mari-signature .header-profession {
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    font-size: 6.75cqi;
+    line-height: 1.15;
+    letter-spacing: .025em;
+  }
+  html:not([data-compact-header]) .mari-signature .header-profession [aria-hidden] {
+    display: none;
   }
   body.concept-mari #app:has(.home-scene) .site-header .header-book {
     grid-area: 1 / 2;
