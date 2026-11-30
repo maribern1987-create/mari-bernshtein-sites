@@ -80,6 +80,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-c
 
 body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-number {
   display: block !important;
+  visibility: hidden;
   color: #765466 !important;
   -webkit-text-fill-color: #765466 !important;
   opacity: 1 !important;
