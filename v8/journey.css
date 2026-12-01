@@ -76,10 +76,22 @@ body.concept-mari #app .main #HM04 + .section {padding-top:clamp(18px,2vw,26px)}
 }
 #HM04 .compact-steps h3 button[aria-expanded="true"]::after {transform:rotate(225deg);vertical-align:-.1em}
 @media(min-width:701px) {
-  #HM04 .compact-steps:not(.phone-only) h3 span {display:none}
-  #HM04 .compact-steps:not(.phone-only) h3 button {
+  #HM04 .compact-steps h3 span {display:none}
+  #HM04 .compact-steps h3 button {
     display:block;min-height:44px;width:100%;padding:0;border:0;border-radius:0;
     background:transparent;color:inherit;text-align:center;font:inherit;line-height:inherit;
   }
-  #HM04 .compact-steps:not(.phone-only) li:has([aria-expanded="false"]) p {display:none}
+  #HM04 .compact-steps li:has([aria-expanded="false"]) p {display:none}
+}
+body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
+@media(min-width:701px) {
+  body.concept-mari #app .main #HM04:has(.compact-steps) {position:relative;z-index:2;overflow:visible}
+  #HM04 .compact-steps li {cursor:pointer}
+  body.concept-mari #app .main #HM04 .compact-steps li > p {
+    position:absolute;z-index:2;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
+    box-sizing:border-box;width:min(100%,32ch);max-width:100%;margin:0;padding:12px 14px;
+    background:#fff7ef;border:1px solid #e1cfc3;border-radius:6px;box-shadow:0 6px 18px #4c354018;
+    text-align:left;cursor:text;
+  }
+  #HM04 .compact-steps li:has([aria-expanded="true"]) .step-number {border-color:#a65c4c;background:#f6e5d9}
 }

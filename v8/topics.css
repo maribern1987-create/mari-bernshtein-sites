@@ -99,10 +99,10 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-c
 body.concept-mari .main #HM02 .home-topic-grid>.topic-card:nth-child(n) .topic-copy>span:last-child {
   display: block !important;
   margin: 0 !important;
-  color: #50444b !important;
-  -webkit-text-fill-color: #50444b !important;
+  color: #62565b !important;
+  -webkit-text-fill-color: #62565b !important;
   opacity: 1 !important;
-  font: 500 clamp(16px,1.18vw,18px)/1.4 Manrope,Arial,sans-serif !important;
+  font: 400 14.5px/18.46px Manrope,Arial,sans-serif !important;
 }
 
 /* The tinted paper runs across each card. Subjects and contact shadows share
@@ -281,7 +281,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) {
     background-image: none !important;
     background-color: rgb(174 100 50 / 5.5%) !important;
-    grid-template-columns: minmax(0,56%) 1fr !important;
+    grid-template-columns: minmax(0,52%) 1fr !important;
     height: auto !important;
     min-height: 116px !important;
     width: 100% !important;
@@ -326,7 +326,7 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
     height: 100% !important;
     max-width: none !important;
     object-fit: cover !important;
-    object-position: right center !important;
+    object-position: center center !important;
     filter: none !important;
     pointer-events: none !important;
   }
@@ -365,20 +365,6 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
 }
 
 @media (min-width:601px) {
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) {container-type:inline-size}
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) .topic-plate {
-
-    mask-image:linear-gradient(to right,transparent 31%,rgb(0 0 0 / 15%) 45%,black 62%);
-  }
-  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:nth-child(n) .topic-scene-frame {
-    container-type:normal;top:auto !important;height:min(100%,36cqw) !important;
-    mask-image:linear-gradient(to bottom,transparent,#000 13%);
-  }
-}
-@media (min-width:601px) {
-  #HM02 .home-topic-grid .topic-plate::before {
-    content:"";position:absolute;inset:-22px;
-    background:var(--scene-preview) center top / 100% 6000% no-repeat;
-    filter:blur(16px);
-  }
+  /* Preserve the original line breaks in the mirror card at the larger text size. */
+  #HM02 .home-topic-grid > .topic-card:nth-child(8) .sr-topic-hint {width:111.54%}
 }
