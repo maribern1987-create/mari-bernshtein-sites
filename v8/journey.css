@@ -81,17 +81,43 @@ body.concept-mari #app .main #HM04 + .section {padding-top:clamp(18px,2vw,26px)}
     display:block;min-height:44px;width:100%;padding:0;border:0;border-radius:0;
     background:transparent;color:inherit;text-align:center;font:inherit;line-height:inherit;
   }
-  #HM04 .compact-steps li:has([aria-expanded="false"]) p {display:none}
 }
 body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
 @media(min-width:701px) {
   body.concept-mari #app .main #HM04:has(.compact-steps) {position:relative;z-index:2;overflow:visible}
   #HM04 .compact-steps li {cursor:pointer}
   body.concept-mari #app .main #HM04 .compact-steps li > p {
-    position:absolute;z-index:2;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
-    box-sizing:border-box;width:min(100%,32ch);max-width:100%;margin:0;padding:12px 14px;
-    background:#fff7ef;border:1px solid #e1cfc3;border-radius:6px;box-shadow:0 6px 18px #4c354018;
-    text-align:left;cursor:text;
+    position:absolute;z-index:2;top:calc(100% - 1px);left:50%;
+    box-sizing:border-box;width:min(100%,32ch);max-width:100%;margin:0;padding:14px 18px;
+    border:0;border-radius:20px;background:rgb(239 222 233 / 93%);
+    -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+    box-shadow:0 5px 16px rgb(81 53 65 / 8%);text-align:left;cursor:text;
+    visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-3px);
+    transition:opacity 180ms ease,transform 180ms ease,visibility 0s linear 180ms;
+  }
+  body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) > p {
+    visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition-delay:0s;
   }
   #HM04 .compact-steps li:has([aria-expanded="true"]) .step-number {border-color:#a65c4c;background:#f6e5d9}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) {
+  #HM04 .compact-steps li:has([aria-expanded="true"]) > p {animation:step-description-in 180ms ease-out}
+  @keyframes step-description-in {from {opacity:0;transform:translateY(-3px)}}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.concept-mari #app .main #HM04 .compact-steps li > p {transition:none}
+}
+
+/* Keep the adjacent headings on the same content column. */
+body.concept-mari #app .main #HM04 + #HM07_VIDEO {
+  padding:36px 5% 14px;
+}
+body.concept-mari #app .main #HM07_VIDEO > .inside {
+  width:100%;max-width:1320px;margin-inline:auto;padding-inline:0;
+}
+body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {
+  margin:0 0 24px;padding:0;text-align:left;
+}
+@media(max-width:700px) {
+  body.concept-mari #app .main #HM04 + #HM07_VIDEO {padding:28px 7.5% 14px}
 }
