@@ -14,17 +14,17 @@ body.concept-mari #app .main #HM04 h2 {
   color:#482e46;
   font:700 clamp(32px,3.45vw,50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
 }
-#HM04 .therapy-steps {--wire:#c88067;--disc:clamp(32px,3.1vw,43px)}
+#HM04 .therapy-steps {--wire:#c88067;--disc:clamp(32px,3.1vw,43px);--note-paper:#ebd1d5}
 #HM04 .therapy-steps ol {
   margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
 }
 #HM04 .therapy-steps li {position:relative;text-align:center;min-width:0;margin:0;padding:0}
-#HM04 .step-curve {position:absolute;left:50%;top:calc(var(--disc) / 2 - 12px);width:100%;height:24px;pointer-events:none}
+#HM04 .step-curve {position:absolute;left:calc(50% + var(--disc) / 2 - .5px);top:calc(var(--disc) / 2 - 12px);width:calc(100% - var(--disc) + 1px);height:24px;pointer-events:none}
 #HM04 .step-curve path {fill:none;stroke:var(--wire);stroke-width:1.35;vector-effect:non-scaling-stroke}
 #HM04 .step-curve .down {display:none}
 #HM04 .step-number {
   position:relative;display:grid;place-items:center;margin:0 auto 10px;width:var(--disc);height:var(--disc);
-  border:1.35px solid var(--wire);border-radius:50%;background:#f2dedc;color:#4c3248;
+  border:1.35px solid var(--wire);border-radius:50%;background:transparent;color:#4c3248;
   font:600 clamp(17px,1.45vw,21px)/1 Georgia,serif;font-variant-numeric:lining-nums;
 }
 body.concept-mari #app .main #HM04 h3 {
@@ -103,11 +103,7 @@ body.concept-mari #app .main #HM03 ~ .section > .inside > h2 {
 }
 body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
 @media(min-width:701px) { #HM04 .compact-steps li {cursor:pointer} }
-#HM04 .compact-steps li:has([aria-expanded="true"]) .step-number,
-#HM04 .therapy-steps li:focus-within .step-number {border-color:#a65c4c;background:#ebc7ce}
-@media(hover:hover) {
-  #HM04 .therapy-steps li:hover .step-number {border-color:#a65c4c;background:#ebc7ce}
-}
+#HM04 .compact-steps li:has([aria-expanded="true"]) .step-number {border-color:#a65c4c;background:var(--note-paper)}
 body.concept-mari #app .main #HM04:has(.compact-steps [aria-expanded="true"]) {
   position:relative;z-index:3;overflow:visible;
 }
@@ -115,7 +111,7 @@ body.concept-mari #app .main #HM04:has(.compact-steps [aria-expanded="true"]) {
 body.concept-mari #app .main #HM04 .compact-steps li > p {
   position:absolute;z-index:1;display:none;box-sizing:border-box;
   inset:100% 0 auto;width:min(100%,32ch);max-width:none;margin:0 auto;padding:14px 18px;
-  border-radius:20px;background:#ebd1d5;color:#422e3b;
+  border-radius:20px;background:var(--note-paper);color:#422e3b;
   -webkit-text-fill-color:currentColor;text-align:left;cursor:text;
 }
 body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) > p {
