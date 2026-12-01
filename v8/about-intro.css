@@ -60,20 +60,6 @@ body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play > .i
   background: transparent;
   mask-image: linear-gradient(90deg, transparent, black 7%);
 }
-/* The approved poster has baked-in lettering. Lift just its paper-and-type
-   area to clear the central control, leaving the portrait in place. */
-body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--intro-cover) center / contain no-repeat;
-  transform: translateY(-6%);
-  mask-image: radial-gradient(ellipse 21% 13% at 15% 57%, black 62%, transparent),
-              linear-gradient(90deg, transparent, black 5%, black 57%, transparent 59%),
-              linear-gradient(transparent 25%, black 31%, black 57%, transparent 61%);
-  mask-composite: add, intersect;
-}
 body.concept-mari :is(.home-introduction, .subpage) .intro-local-frame.has-film-poster .intro-local-play .play-symbol {
   top: 50%;
   left: 50%;
