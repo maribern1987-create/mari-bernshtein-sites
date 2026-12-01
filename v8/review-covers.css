@@ -92,6 +92,6 @@
 #HM07_VIDEO .clip-error { z-index: 2; }
 #HM07_VIDEO .media-rail .rail-arrow { top: clamp(75px, 10.5vw, 156px); }
 @media (max-width: 700px) {
-  #HM07_VIDEO .review-video-grid { grid-auto-columns: clamp(168px, 59vw, 236px); }
+  #HM07_VIDEO .review-video-grid { grid-auto-columns: min(38vw, 165px); }
   #HM07_VIDEO .media-rail .rail-arrow { display: none; }
 }

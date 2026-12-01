@@ -16,4 +16,29 @@ body.concept-mari :is(.button, button.primary, button.quiet, button.intro-play) 
     white-space: normal;
     overflow-wrap: break-word;
   }
+
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .header-inner {
+    --signature-width: 195px;
+    column-gap: 5px;
+  }
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .mari-signature .logo {
+    width: min(100%, 275px);
+  }
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .logo img {
+    max-height: 56px;
+  }
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header .header-inner :is(.header-book, #menu-toggle) {
+    position: relative;
+    min-width: 0;
+    height: 34px;
+    min-height: 34px;
+    padding: 4px 7px;
+    font-size: .875rem !important;
+  }
+  /* The compact controls retain a 44px-high touch area inside the pinned row. */
+  html[data-compact-header] body.concept-mari #app:has(.home-scene) .site-header :is(.header-book, #menu-toggle)::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
 }
