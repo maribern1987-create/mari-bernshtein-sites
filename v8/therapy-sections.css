@@ -6,9 +6,14 @@ body.concept-mari #app .main #HM03 ~ :is(#HM_SESSION,#HM05) {
 }
 /* The session section owns the space after the illustrated contact block. */
 body.concept-mari #app .main #HM11:has(+ #HM_SESSION) {padding-bottom:0 !important;}
-body.concept-mari #app .main #HM03 ~ #HM11 + #HM_SESSION,
+body.concept-mari #app .main #HM03 ~ #HM11 + #HM_SESSION {padding-top:clamp(20px,2.1vw,32px) !important;}
+:is(#HM05,#HM_CREDENTIALS,#HM06) {
+  --block-spacing:32px;
+  --heading-spacing:20px;
+  --strip-focus-space:3px;
+}
 body.concept-mari #app .main #HM03 ~ #HM_SESSION + #HM05,
-body.concept-mari #app .main #HM05 + #HM_CREDENTIALS {padding-top:clamp(20px,2.1vw,32px) !important;}
+body.concept-mari #app .main #HM05 + #HM_CREDENTIALS {padding-top:var(--block-spacing) !important;}
 body.concept-mari #app .main :is(#HM_SESSION,#HM05) > .inside {
   width:min(100%,1320px); max-width:none; margin-inline:auto; padding:0;
 }
@@ -51,7 +56,7 @@ body.concept-mari #app .main #HM05 > .inside {display:block;}
 #HM05 .therapy-methods {
   position:relative;
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px; margin:20px 0 0; padding:0; list-style:none;
+  gap:12px; margin:var(--heading-spacing) 0 0; padding:0; list-style:none;
 }
 /* Place a quiet part of the existing watercolor sheet behind the whole row.
    Feather into the surrounding painting beyond the card outlines. */
@@ -80,7 +85,7 @@ body.concept-mari #app .main #HM05 .method-choice:is(:hover,:focus-visible) {bor
     grid-template-columns:1fr; grid-template-rows:auto auto auto;
     grid-template-areas:"heading" "facts" "film"; gap:16px;
   }
-  #HM05 .therapy-methods {grid-template-columns:1fr; gap:8px; margin-top:16px;}
+  #HM05 .therapy-methods {grid-template-columns:1fr; gap:8px;}
   body.concept-mari #app .main #HM05 .method-choice {min-height:60px; padding:9px 14px;}
   #HM_SESSION .session-facts li > span {padding:9px 0;}
   #HM_SESSION .session-reading > * {max-width:100%;}
@@ -92,7 +97,7 @@ body.concept-mari #app .main #HM05 .method-choice:is(:hover,:focus-visible) {bor
 /* Compact price strip below credentials. The detailed table is used on the inner pages. */
 #HM_CREDENTIALS .cs-dots {display:none;}
 body.concept-mari #app .main #HM_CREDENTIALS + #HM06 {
-  padding:clamp(20px,2.1vw,32px) var(--mari-pad) 0;
+  padding:calc(var(--block-spacing) - var(--strip-focus-space)) var(--mari-pad) 0;
 }
 body.concept-mari #app .main #HM06 > .inside {
   display:block; width:min(100%,1320px); max-width:none; margin-inline:auto; padding:0;
@@ -100,15 +105,18 @@ body.concept-mari #app .main #HM06 > .inside {
 body.concept-mari #app .main #HM03 ~ #HM06 > .inside > h2 {
   margin:0; text-align:left; font:var(--section-heading); letter-spacing:-.03em;
 }
+#HM_CREDENTIALS > .inside > h2 {margin:0 0 calc(var(--heading-spacing) - var(--strip-focus-space)) !important;}
+#HM_CREDENTIALS [data-credentials-strip] {margin:0;}
+#HM_CREDENTIALS .cs-track {padding-block:var(--strip-focus-space);}
 #HM06 .home-prices {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-  list-style:none; margin:clamp(16px,1.5vw,24px) 0 0; padding:0;
+  list-style:none; margin:var(--heading-spacing) 0 0; padding:0;
 }
 #HM06 .home-prices li {margin:0; padding:0; min-width:0;}
 #HM06 .home-prices li + li {border-left:1px solid #d5afa1;}
 body.concept-mari #app #HM06 .price-trigger {
-  display:grid; justify-items:center; align-content:center; gap:5px;
-  width:100%; min-height:76px; margin:0; padding:8px;
+  display:grid; justify-items:center; align-content:start; gap:5px;
+  width:100%; min-height:76px; margin:0; padding:0 8px 8px;
   background:transparent; color:#442d40; border:0; border-radius:6px; cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   font:500 16px/1.35 Manrope,Arial,sans-serif;
@@ -128,8 +136,7 @@ body.concept-mari #app #HM06 .price-trigger {
 #HM06 .price-trigger:focus-visible {outline:2px solid #795764;outline-offset:-2px;}
 #HM06 .price-caption {display:none;}
 @media (max-width:700px) {
-  body.concept-mari #app .main #HM03 ~ #HM_SESSION + #HM05,
-  body.concept-mari #app .main #HM05 + #HM_CREDENTIALS {padding-top:var(--section-gap) !important;}
+  :is(#HM05,#HM_CREDENTIALS,#HM06) {--block-spacing:30px; --heading-spacing:16px;}
   body.concept-mari #app .main #HM05 + #HM_CREDENTIALS {padding-inline:var(--mari-pad);}
   #HM06 .home-prices {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;}
   #HM06 .home-prices li:nth-child(odd) {border-left:0;}
