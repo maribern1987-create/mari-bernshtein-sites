@@ -74,11 +74,11 @@ body.concept-mari .main .about-profile-nav a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 48px;
+  min-height: 54px;
   padding: 10px 2px;
   border-bottom: 1px solid rgba(119, 74, 86, .2);
   color: #493345;
-  font: 500 17px/1.4 "Cormorant Garamond", Georgia, serif;
+  font: 650 clamp(23px, 2vw, 28px)/1.22 "Cormorant Garamond Headings", "Cormorant Garamond", Georgia, serif;
   text-decoration: none;
 }
 
@@ -96,37 +96,6 @@ body.concept-mari .main .about-profile-nav a:hover {
 body.concept-mari .main .about-profile-nav a:focus-visible {
   outline: 2px solid #c76e58;
   outline-offset: 3px;
-}
-
-/* Editorial markup stays visibly provisional and distinct from live copy. */
-body.concept-mari .main .about-approach-review {
-  clear: both;
-  margin-block: 38px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(119, 74, 86, .2);
-}
-
-body.concept-mari .main .about-approach-review > summary {
-  color: #493345;
-  cursor: pointer;
-  font: 600 clamp(22px, 2.4vw, 30px)/1.2 "Cormorant Garamond", Georgia, serif;
-}
-
-body.concept-mari .main .about-approach-review[open] > summary {
-  margin-bottom: 10px;
-}
-
-body.concept-mari .main .about-approach-review-note {
-  max-width: 76ch;
-  color: #655b60;
-}
-
-body.concept-mari .main .about-approach-candidate {
-  padding: .08em .12em;
-  color: inherit;
-  background: #f2dfd0;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 @media (max-width: 680px) {
@@ -149,7 +118,7 @@ body.concept-mari .main .about-approach-candidate {
   }
 
   body.concept-mari .main .about-profile-nav a {
-    min-height: 46px;
-    font-size: 17px;
+    min-height: 48px;
+    font-size: 23px;
   }
 }

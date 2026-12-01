@@ -18,18 +18,19 @@ body.concept-mari .main #HM03 > .inside {
   margin-inline: auto;
 }
 .home-introduction .intro-film { margin: 0; }
-.home-introduction .intro-copy { min-width: 0; max-width: 590px; }
+.home-introduction .intro-copy { min-width: 0; }
 body.concept-mari .main #HM03 .intro-copy h2 {
   font: 700 clamp(32px, 3.45vw, 50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
   margin: 0 0 .45em;
 }
 body.concept-mari .main #HM03 .intro-copy p {
+  max-width: none;
   margin: 0 0 .72em;
   font: 400 clamp(15px, 1.15vw, 18px)/1.48 Manrope,Arial,sans-serif;
 }
 .intro-copy .intro-autograph {
   display: block;
-  --ink-width: min(81%, 345px);
+  --ink-width: min(66%, 480px);
   width: 100%;
   height: auto;
   margin: 12px 0 16px;
@@ -39,7 +40,7 @@ body.concept-mari .main #HM03 .intro-copy p {
 .intro-autograph .autograph-last {
   width: calc(var(--ink-width) * .77);
   margin-left: auto;
-  margin-top: calc(var(--ink-width) * -.132);
+  margin-top: calc(var(--ink-width) * -.108);
 }
 body.concept-mari #HM03 .intro-copy .actions {
   display: flex;
@@ -83,20 +84,46 @@ body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play 
   stroke: #fff6ed;
   stroke-width: .8;
 }
-@media (min-width: 960px) and (max-width: 1180px) {
+@media (min-width: 880px) and (max-width: 1180px) {
   .home-introduction { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-  .intro-copy .intro-autograph { --ink-width: 265px; }
+  .home-introduction { gap: clamp(24px, 3.2vw, 40px); }
 }
-@media (width < 960px) {
+@media (width < 880px) {
   .home-introduction {
     grid-template-columns: minmax(0, 1fr);
     gap: 15px;
-    max-width: 490px;
+
   }
+}
+@media (min-width: 601px) and (width < 880px) {
+  .home-introduction .intro-media { width: min(100%, 490px); justify-self: center; }
 }
 @media (max-width: 600px) {
   body.concept-mari .main #HM03 { padding-inline: 7.5%; }
   body.concept-mari .main #HM03 .intro-copy h2 { font-size: clamp(28px, 8.35vw, 36px); }
-  .intro-copy .intro-autograph { --ink-width: min(85%, 290px); }
-  .intro-autograph .autograph-last { margin-top: calc(var(--ink-width) * -.076); }
+  .intro-copy .intro-autograph { --ink-width: min(90%, 335px); }
+  .intro-autograph .autograph-last { margin-top: calc(var(--ink-width) * -.048); }
+}
+
+body.concept-mari #app #HM03 .intro-copy .actions .button {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 20px;
+}
+body.concept-mari #app :is(.home-introduction, .about-profile) .intro-local-play {
+  --play-plum: #54344c;
+  --play-terracotta: #a75444;
+}
+@keyframes intro-play-colour {
+  0%, 100% { fill: var(--play-plum); }
+  50% { fill: var(--play-terracotta); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.concept-mari #app :is(.home-introduction, .about-profile) .intro-local-play:not([hidden]) .play-symbol svg path {
+    animation: intro-play-colour 3s ease-in-out infinite;
+  }
+}
+body.concept-mari #app :is(.home-introduction, .about-profile) .intro-local-play:is(:hover, :focus-visible) .play-symbol svg path {
+  animation: none;
+  fill: var(--play-terracotta);
 }
