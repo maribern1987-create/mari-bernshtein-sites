@@ -66,7 +66,7 @@
   }
 
   #HM07_VIDEO .round-review:not(.is-playing) .review-still {
-    transition: scale 420ms cubic-bezier(.19, .74, .26, 1);
+    scale: 1;
   }
 
   #HM07_VIDEO .round-review:not(.is-playing) .review-play-label {
@@ -74,7 +74,7 @@
   }
 
   #HM07_VIDEO .round-review:not(.is-playing):has(.round-play:focus-visible) .review-still {
-    scale: 1.055;
+    scale: 1;
   }
 
   #HM07_VIDEO .round-review:not(.is-playing):has(.round-play:focus-visible) .review-play-label {
@@ -100,7 +100,7 @@
   }
 
   #HM07_VIDEO .round-review:not(.is-playing):hover .review-still {
-    scale: 1.055;
+    scale: 1;
   }
 
   #HM07_VIDEO .round-review:not(.is-playing):hover .review-play-label {
@@ -123,5 +123,55 @@
   :is(.header-book, .button.primary, .button.quiet, button.primary, button.quiet) {
     translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
     transition: translate 150ms cubic-bezier(.2,.7,.25,1), background-color 180ms, border-color 180ms;
+  }
+}
+
+/* Let the second line follow the handwritten pause in the original artwork. */
+@media (prefers-reduced-motion: no-preference) {
+  #HM03 .intro-autograph[data-ink-reveal] img {
+    mask-image: linear-gradient(90deg, black 44%, transparent 54%);
+    mask-size: 245% 100%;
+    mask-repeat: no-repeat;
+  }
+  #HM03 .intro-autograph[data-ink-reveal="ready"] img { mask-position: 100% 0; }
+  #HM03 .intro-autograph[data-ink-reveal="show"] img {
+    animation: signature-ink-in 780ms cubic-bezier(.23,.52,.33,1) both;
+  }
+  #HM03 .intro-autograph[data-ink-reveal="show"] .autograph-last {
+    animation-delay: 640ms;
+    animation-duration: 720ms;
+  }
+  @keyframes signature-ink-in {
+    from { mask-position: 100% 0; }
+    to { mask-position: 0% 0; }
+  }
+}
+
+.paper-pigment-light { display: none; }
+@media (prefers-reduced-motion: no-preference) and (any-pointer: fine) {
+  /* Bring up the contrast of the pigment already on the page. */
+  .paper-pigment-light {
+    position: fixed;
+    z-index: 0;
+    display: block;
+    width: 220px;
+    height: 190px;
+    translate: -50% -50%;
+    pointer-events: none;
+    backdrop-filter: saturate(1.75) contrast(1.12) brightness(.95);
+    mask-image: radial-gradient(ellipse, black 6%, #000b 35%, transparent 71%);
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+  }
+  .paper-pigment-light[data-lit] { opacity: 1; }
+  body:has(dialog[open]) .paper-pigment-light { visibility: hidden; }
+
+  #HM03 .intro-local-play .play-symbol svg {
+    translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+    transition: translate 180ms ease-out;
+  }
+  #HM07_VIDEO .round-review:not(.is-playing) .round-review-frame {
+    transform: perspective(760px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 190ms ease-out;
   }
 }

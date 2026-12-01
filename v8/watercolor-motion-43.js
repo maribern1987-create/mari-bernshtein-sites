@@ -103,6 +103,17 @@
   }
 
   const foreground = 'header,nav,footer a,dialog,form,a,button,input,textarea,select,label,details,[role="button"],[contenteditable],h1,h2,h3,h4,h5,h6,p,li,blockquote,table,img,svg,video,iframe,figure,picture,.media-rail,.topic-card,.intro-autograph,.intro-media,.session-grid,.article-preview';
+  const light = document.createElement('div');
+  light.className = 'paper-pigment-light';
+  light.setAttribute('aria-hidden', 'true');
+  function showPigment(x, y) {
+    if (!activeMain.querySelector('#HM01')) return;
+    if (light.parentNode !== activeMain) activeMain.prepend(light);
+    light.style.left = x + 'px';
+    light.style.top = y + 'px';
+    light.setAttribute('data-lit', '');
+  }
+
   function paint(event) {
     const {clientX: x, clientY: y, target} = event;
     const hero = target.closest('.mari-hero');
@@ -110,8 +121,10 @@
     if (!activeMain || !activeMain.contains(target) || target.closest(foreground) ||
         (box && x > box.left + box.width*.54) || document.querySelector('dialog[open]')) {
       previousPoint = null;
+      light.removeAttribute('data-lit');
       return;
     }
+    showPigment(x, y);
     const now = performance.now();
     const previous = previousPoint;
     if (!previous || now - previous.time > 160) {
@@ -132,7 +145,7 @@
     if (!inkFrame) { lastFrame = now-28; inkFrame = requestAnimationFrame(flow); }
   }
 
-  const buttons = '.header-book,.button.primary,.button.quiet,button.primary,button.quiet';
+  const buttons = '.header-book,.button.primary,.button.quiet,button.primary,button.quiet,#HM03 .intro-local-play';
   function clearMagnet() {
     if (!magnet) return;
     magnet.style.removeProperty('--magnet-x');
@@ -151,18 +164,42 @@
     button.style.setProperty('--magnet-y', shift(event.clientY, rect.top + rect.height/2));
   }
 
-  function resetEffects() { clearMagnet(); clearInk(); }
+  let tilted;
+  function clearTilt() {
+    if (!tilted) return;
+    tilted.style.removeProperty('--tilt-x');
+    tilted.style.removeProperty('--tilt-y');
+    tilted = null;
+  }
+  function tiltReview(event) {
+    const frame = event.target.closest('#HM07_VIDEO .round-review:not(.is-playing) .round-review-frame');
+    if (frame !== tilted) clearTilt();
+    if (!frame) return;
+    tilted = frame;
+    const rect = frame.getBoundingClientRect();
+    const offset = (v, size) => Math.max(-1, Math.min(1, 2 * v / size - 1));
+    frame.style.setProperty('--tilt-x', (-3.5 * offset(event.clientY - rect.top, rect.height)).toFixed(2) + 'deg');
+    frame.style.setProperty('--tilt-y', (4.5 * offset(event.clientX - rect.left, rect.width)).toFixed(2) + 'deg');
+  }
+  function resetEffects() {
+    clearMagnet();
+    clearInk();
+    clearTilt();
+    light.removeAttribute('data-lit');
+  }
   document.addEventListener('pointermove', event => {
     if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse' ||
         event.buttons > 1 || !(event.target instanceof Element)) return;
     updateMagnet(event);
+    tiltReview(event);
     paint(event);
   }, {passive: true});
   document.addEventListener('pointerout', e => {
     if (magnet && !magnet.contains(e.relatedTarget)) clearMagnet();
-    if (!e.relatedTarget) previousPoint = null;
+    if (tilted && !tilted.contains(e.relatedTarget)) clearTilt();
+    if (!e.relatedTarget) { previousPoint = null; light.removeAttribute('data-lit'); }
   }, {passive: true});
-  document.addEventListener('scroll', () => { if (inkFrame || previousPoint || magnet) resetEffects(); }, {capture:true, passive:true});
+  document.addEventListener('scroll', () => { if (inkFrame || previousPoint || magnet || tilted || light.hasAttribute('data-lit')) resetEffects(); }, {capture:true, passive:true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) resetEffects(); });
   window.addEventListener('pagehide', resetEffects);
   window.addEventListener('resize', resetEffects);
@@ -189,10 +226,28 @@
     }
   }, { rootMargin: '0px 0px -7% 0px' }) : null;
 
+  let signature;
+  const signatureObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.target !== signature) continue;
+      signature.dataset.inkReveal = 'show';
+      signatureObserver.unobserve(signature);
+    }
+  }, {threshold: .12}) : null;
+
   function bindPage() {
     if (activeMain !== app.querySelector('#main')) {
       resetEffects();
       activeMain = app.querySelector('#main');
+    }
+    const phrase = activeMain?.querySelector('#HM03 .intro-autograph');
+    if (signature !== phrase) {
+      signatureObserver?.disconnect();
+      signature = phrase;
+      if (signature && signatureObserver && !reduced.matches) {
+        signature.dataset.inkReveal = 'ready';
+        signatureObserver.observe(signature);
+      }
     }
     const section = app.querySelector('#HM07_VIDEO');
     if (section === reviewSection) return;
@@ -205,10 +260,15 @@
   for (const type of ['focusin', 'pointerdown']) {
     app.addEventListener(type, event => {
       if (reviewSection?.contains(event.target)) completeReviewEntry();
+      if (type === 'pointerdown') clearTilt();
     });
   }
   reduced.addEventListener('change', () => {
     resetEffects();
+    if (reduced.matches && signature) {
+      signatureObserver?.disconnect();
+      signature.removeAttribute('data-ink-reveal');
+    }
     completeReviewEntry();
   });
 
