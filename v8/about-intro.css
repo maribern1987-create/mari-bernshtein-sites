@@ -29,9 +29,17 @@ body.concept-mari .main #HM03 .intro-copy p {
 }
 .intro-copy .intro-autograph {
   display: block;
-  width: min(81%, 345px);
+  --ink-width: min(81%, 345px);
+  width: 100%;
   height: auto;
   margin: 12px 0 16px;
+}
+.intro-autograph img { display: block; height: auto; }
+.intro-autograph .autograph-first { width: var(--ink-width); }
+.intro-autograph .autograph-last {
+  width: calc(var(--ink-width) * .77);
+  margin-left: auto;
+  margin-top: calc(var(--ink-width) * -.132);
 }
 body.concept-mari #HM03 .intro-copy .actions {
   display: flex;
@@ -49,7 +57,8 @@ body.concept-mari :is(.home-introduction, .about-profile) .intro-local-frame:has
 body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play > .intro-cover-art {
   height: 100%;
   border-radius: 5px;
-  mask-image: linear-gradient(90deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 92%) 3.5%, black 7%);
+  background: transparent;
+  mask-image: linear-gradient(90deg, transparent, black 7%);
 }
 /* The approved poster has baked-in lettering. Lift just its paper-and-type
    area to clear the central control, leaving the portrait in place. */
@@ -64,18 +73,6 @@ body.concept-mari :is(.home-introduction, .about-profile) .intro-local-play::aft
               linear-gradient(90deg, transparent, black 5%, black 57%, transparent 59%),
               linear-gradient(transparent 25%, black 31%, black 57%, transparent 61%);
   mask-composite: add, intersect;
-}
-body.concept-mari :is(.home-introduction, .subpage) .intro-local-play::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(94deg, rgb(251 239 227 / 42%), rgb(251 239 227 / 13%) 30%, transparent 58%);
-  mix-blend-mode: soft-light;
-  bottom: auto;
-  height: 100%;
-  border-radius: 5px;
 }
 body.concept-mari :is(.home-introduction, .subpage) .intro-local-frame.has-film-poster .intro-local-play .play-symbol {
   top: 50%;
@@ -102,7 +99,7 @@ body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play 
 }
 @media (min-width: 960px) and (max-width: 1180px) {
   .home-introduction { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-  .intro-copy .intro-autograph { width: 265px; }
+  .intro-copy .intro-autograph { --ink-width: 265px; }
 }
 @media (width < 960px) {
   .home-introduction {
@@ -114,5 +111,6 @@ body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play 
 @media (max-width: 600px) {
   body.concept-mari .main #HM03 { padding-inline: 7.5%; }
   body.concept-mari .main #HM03 .intro-copy h2 { font-size: clamp(28px, 8.35vw, 36px); }
-  .intro-copy .intro-autograph { width: min(85%, 290px); }
+  .intro-copy .intro-autograph { --ink-width: min(85%, 290px); }
+  .intro-autograph .autograph-last { margin-top: calc(var(--ink-width) * -.076); }
 }

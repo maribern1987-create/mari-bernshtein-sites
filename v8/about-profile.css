@@ -7,14 +7,19 @@ body.concept-mari .main .about-profile {
   font: 400 17px/1.68 Manrope, Arial, sans-serif;
 }
 
-.about-profile-opening {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  gap: clamp(24px, 4vw, 52px);
-  align-items: start;
+/* One continuous copy flow: paragraphs wrap beside the portrait, then use
+   the full article width as soon as the float ends. */
+body.concept-mari .main .about-profile-copyflow::after {
+  content: "";
+  display: block;
+  clear: both;
 }
-body.concept-mari .main .about-profile-photo { margin: 0; }
-.about-profile-body { max-width: 70ch; margin: 24px auto 0; }
+
+body.concept-mari .main .about-profile-photo {
+  float: left;
+  width: min(35%, 370px);
+  margin: 0 clamp(20px, 3vw, 40px) 18px 0;
+}
 
 body.concept-mari .main .about-profile-photo img {
   display: block;
@@ -24,9 +29,9 @@ body.concept-mari .main .about-profile-photo img {
   filter: saturate(.88) contrast(.96) sepia(.075);
 }
 
-body.concept-mari .main .about-profile-text p {
+body.concept-mari .main .about-profile-copyflow p {
+  max-width: none;
   margin: 0 0 17px;
-  max-width: 74ch;
 }
 
 body.concept-mari .main .about-profile-video {
@@ -51,19 +56,100 @@ body.concept-mari .main .about-profile-actions {
   padding-block: 28px 6px;
 }
 
+@media (min-width: 681px) {
+  body.concept-mari .main .about-profile-copyflow p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+body.concept-mari .main .about-profile-nav {
+  display: grid;
+  gap: 0;
+  margin-block: 28px;
+  border-top: 1px solid rgba(119, 74, 86, .2);
+}
+
+body.concept-mari .main .about-profile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(119, 74, 86, .2);
+  color: #493345;
+  font: 500 17px/1.4 "Cormorant Garamond", Georgia, serif;
+  text-decoration: none;
+}
+
+body.concept-mari .main .about-profile-nav a::after {
+  content: "→";
+  flex: 0 0 auto;
+  color: #c76e58;
+  font: 400 19px/1 Manrope, Arial, sans-serif;
+}
+
+body.concept-mari .main .about-profile-nav a:hover {
+  color: #a75444;
+}
+
+body.concept-mari .main .about-profile-nav a:focus-visible {
+  outline: 2px solid #c76e58;
+  outline-offset: 3px;
+}
+
+/* Editorial markup stays visibly provisional and distinct from live copy. */
+body.concept-mari .main .about-approach-review {
+  clear: both;
+  margin-block: 38px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(119, 74, 86, .2);
+}
+
+body.concept-mari .main .about-approach-review > summary {
+  color: #493345;
+  cursor: pointer;
+  font: 600 clamp(22px, 2.4vw, 30px)/1.2 "Cormorant Garamond", Georgia, serif;
+}
+
+body.concept-mari .main .about-approach-review[open] > summary {
+  margin-bottom: 10px;
+}
+
+body.concept-mari .main .about-approach-review-note {
+  max-width: 76ch;
+  color: #655b60;
+}
+
+body.concept-mari .main .about-approach-candidate {
+  padding: .08em .12em;
+  color: inherit;
+  background: #f2dfd0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 @media (max-width: 680px) {
-  .about-profile-opening { grid-template-columns: 1fr; gap: 18px; }
   body.concept-mari .main .about-profile {
     font-size: 15px;
     line-height: 1.62;
   }
 
   body.concept-mari .main .about-profile-photo {
-    width: min(100%, 360px);
-    margin: 0 auto;
+    width: min(42%, 235px);
+    margin: 0 14px 12px 0;
   }
 
-  body.concept-mari .main .about-profile-text p {
+  body.concept-mari .main .about-profile-copyflow p {
     margin-bottom: 12px;
+  }
+
+  body.concept-mari .main .about-profile-nav {
+    margin-block: 22px;
+  }
+
+  body.concept-mari .main .about-profile-nav a {
+    min-height: 46px;
+    font-size: 17px;
   }
 }

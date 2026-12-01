@@ -21,16 +21,40 @@ window.fullAboutProfile = function fullAboutProfile({introductionPlayer, bookBut
   });
 
   return `<div class="about-profile">
-    <div class="about-profile-opening">
+    <article class="about-profile-copyflow">
       <figure class="about-profile-photo">
         <img src="assets/about-session-portrait.webp" width="1024" height="1024" alt="Мари Бернштейн" fetchpriority="high">
       </figure>
-      <div class="about-profile-text">${article.slice(0, 2).join('')}</div>
-    </div>
-    <div class="about-profile-text about-profile-body">${article.slice(2).join('')}</div>
+      ${article.join('')}
+    </article>
     <div class="about-profile-video">
       ${introductionPlayer()}
     </div>
     <div class="actions about-profile-actions">${bookButton('Записаться на сессию')}</div>
   </div>`;
+};
+
+/*
+ * Editorial review only. Pass the original VK_ARTICLES.approach HTML.
+ * Highlighted passages remain candidates for Mari's decision and are not
+ * copied into the approved biography.
+ */
+window.reviewAboutApproach = function reviewAboutApproach(sourceHtml) {
+  const candidates = [
+    'Можно прекрасно осознавать, что пора бы уже зарабатывать больше, но всякий раз сжиматься, когда нужно заявить о себе, озвучить стоимость или взять на себя ответственность.',
+    'Мы возвращаем то, что уже было вашим, но по каким-то причинам оказалось потерянным.',
+    'Хотя у меня есть клиенты, которые остаются в терапии надолго. Но обычно это не из-за того, что мы годами топчемся в одной и той же боли, а потому, что человек решает одну проблему, потом находит следующую точку для роста, а потом ещё одну.'
+  ];
+
+  let markedArticle = String(sourceHtml || '').replace(/<h[12][^>]*>\s*Как я работаю и с чем ко мне приходят\s*<\/h[12]>/i, '');
+  candidates.forEach((text, index) => {
+    const marked = `<mark class="about-approach-candidate" data-editorial-candidate="${index + 1}" title="Кандидат на сохранение — решение не принято">${text}</mark>`;
+    markedArticle = markedArticle.replace(text, marked);
+  });
+
+  return `<details class="about-approach-review">
+    <summary>Как я работаю и с чем ко мне приходят</summary>
+    <p class="about-approach-review-note">Подсветка отмечает возможные дополнения к разделу «Обо мне».</p>
+    <div class="about-approach-review-source">${markedArticle}</div>
+  </details>`;
 };

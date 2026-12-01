@@ -75,8 +75,6 @@ body.concept-mari #HM03 .about-copy p,body.concept-mari #HM03 .about-copy p.lead
 body.concept-mari .main #HM03 .about-copy a:not(.button),body.concept-mari .main #HM03 .about-video a{color:#512f48;text-underline-offset:5px}
 body.concept-mari #HM03 .about-video{width:100%;max-width:368px;justify-self:center}
 body.concept-mari #HM03 .intro-film video{display:block;max-height:none}
-@keyframes mari-topic-enter{from{transform:translateY(13px);opacity:.66}to{transform:translateY(0);opacity:1}}
-@media(prefers-reduced-motion:no-preference){body.concept-mari .main #HM02 .topic-card.topic-arrive{animation:mari-topic-enter .48s cubic-bezier(.18,.62,.25,1) backwards;animation-delay:var(--topic-delay,0ms)}}
 @media(prefers-reduced-motion:reduce){body.concept-mari #HM02 .topic-card,body.concept-mari #HM02 .topic-card::after{transition:none!important}}
 @media(max-width:850px){body.concept-mari .header-profession{white-space:normal;max-width:20ch;font-size:13px}body.concept-mari .mari-signature .logo{width:clamp(210px,29vw,260px)}}
 @media(max-width:680px){

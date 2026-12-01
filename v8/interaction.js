@@ -11,21 +11,8 @@
       );
     }
   }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-  const topics = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      topics.unobserve(target);
-      if (!reduced.matches) target.classList.add('topic-arrive');
-    }
-  }, {threshold: .18});
   function bind() {
-    document.querySelectorAll('#HM02 .topic-card').forEach((card,index) => {
-      if (seen.has(card)) return;
-      seen.add(card);
-      card.style.setProperty('--topic-delay', (index % 3) * 65 + 'ms');
-      topics.observe(card);
-    });
-    for (const section of document.querySelectorAll('#main .section, #HM04 .route-finish')) {
+    for (const section of document.querySelectorAll('#main .section:not(#HM02), #HM04 .route-finish')) {
       if (seen.has(section)) continue;
       seen.add(section); observer.observe(section);
     }
