@@ -125,6 +125,18 @@
   }
   #HM07_VIDEO .review-topic-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
   #HM07_VIDEO .review-topic-toggle:focus-visible { outline: 2px solid #795764; outline-offset: -2px; }
-  #HM07_VIDEO .review-topic-toggle[aria-expanded="false"] + .review-caption { display: none; }
-  #HM07_VIDEO .review-caption { margin: 0; padding: 8px 10px; border-radius: 9px; background: #edd7dc; }
+  #HM07_VIDEO .review-byline .review-caption { display: none; }
+  .review-topic-popup {
+    position: fixed;
+    z-index: 45;
+    box-sizing: border-box;
+    width: min(250px, calc(100vw - 24px));
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #ebd1d5;
+    color: #493944;
+    font: 400 14px/1.45 Manrope,Arial,sans-serif;
+    overflow-wrap: anywhere;
+  }
 }

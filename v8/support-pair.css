@@ -7,6 +7,7 @@ body.concept-mari #app .main #HM08.support-pair {
 }
 .support-layout, .question-contact {
   --support-gap: clamp(32px, 5vw, 76px);
+  --reason-inset: clamp(24px, 3.2vw, 52px);
   width: min(100%, 1320px);
   margin-inline: auto;
   display: grid;
@@ -15,7 +16,7 @@ body.concept-mari #app .main #HM08.support-pair {
 }
 body.concept-mari #app .support-layout #HM_WHY {
   margin: 0;
-  padding: 0 0 0 clamp(24px, 3.2vw, 52px) !important;
+  padding: 0 0 0 var(--reason-inset) !important;
   border: 0;
   border-inline-start: 1px solid #cba99b;
   background: transparent !important;
@@ -84,6 +85,9 @@ body.concept-mari #app .main #HM11 .question-copy h2 {max-width:19ch;}
 body.concept-mari #app #HM11 .question-copy p { margin:0 0 1.15em; max-width:56ch; color:#51454b; font:400 1rem/1.58 Manrope,Arial,sans-serif; text-align:left; }
 .note-scene {display:grid;place-items:center;min-width:0;}
 .note-scene img {display:block;width:min(100%,520px);height:auto;}
+/* The first visible pigment begins 52px into the 1122px-wide artwork. */
+.question-contact .note-scene {justify-items:start; padding-inline-start:3px;}
+.question-contact .note-scene img {transform:translateX(-4.63%);}
 .faq-question-action {padding-top:16px;}
 body.concept-mari #app .main #HM08 .faq-question-action p {
   margin:0 0 10px;
@@ -100,13 +104,9 @@ body.concept-mari #app .main #HM11 .request-guide-link {
   white-space:normal;
 }
 @media(min-width:801px) {
-  .question-contact {
-    grid-template-columns: calc((100% - var(--support-gap)) / 2) minmax(0, 1fr);
-    column-gap: clamp(16px, 1.6vw, 24px);
-  }
   body.concept-mari #app .main #HM11 .question-copy :is(h2,p) {max-width:none;width:100%;}
   body.concept-mari #app .main #HM11 .question-copy h2 {text-wrap:wrap;}
-  .question-contact .note-scene {justify-items:start;}
+  .question-contact .note-scene {padding-inline-start:calc(var(--reason-inset) + 4px);}
   body.concept-mari #app .main #HM11:has(.question-contact) {padding-top:clamp(24px,2.4vw,36px)!important;}
   .support-questions, .support-layout #HM_WHY {display:flex;flex-direction:column;}
 }
@@ -115,7 +115,10 @@ body.concept-mari #app .main #HM11 .request-guide-link {
   .support-layout {row-gap:30px}
   body.concept-mari #app .support-layout #HM_WHY {border:0; padding:0!important}
   .question-contact {row-gap:14px}
-  .note-scene {width:min(100%,460px);margin-inline:auto;}
+  .note-scene {width:min(100%,460px);}
+}
+@media(max-width:700px){
+  body.concept-mari #app .main #HM08 .faq-question-action p {margin-bottom:20px;}
 }
 @media(max-width:480px){
   body.concept-mari #app .main #HM08.support-pair,
