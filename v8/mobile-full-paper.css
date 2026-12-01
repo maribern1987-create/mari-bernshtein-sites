@@ -6,7 +6,7 @@
   body.concept-mari #app:has(.home-scene) {
     background:
       url("assets/mobile-watercolor-footer-43.webp") center bottom / 100% auto no-repeat,
-      #fdf4eb url("assets/mobile-watercolor-waves-43.webp") center top / 100% 100% no-repeat;
+      #fdf4eb url("assets/mobile-watercolor-waves-44.webp") center top / 100% 100% no-repeat;
   }
   body.concept-mari #app:has(.home-scene)::before,
   body.concept-mari:has(.main > #HM01) .main > :is(#HM02, #HM03)::before,
