@@ -105,6 +105,7 @@ body.concept-mari #app :is(.home-introduction,.about-profile) .intro-local-play 
   .intro-autograph .autograph-last { margin-top: calc(var(--ink-width) * -.048); }
 }
 
+body.concept-mari #app #HM02 .actions .button,
 body.concept-mari #app #HM03 .intro-copy .actions .button {
   font-size: 16px;
   min-height: 44px;

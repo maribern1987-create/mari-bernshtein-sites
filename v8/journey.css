@@ -1,7 +1,7 @@
 /* Схема под блоком знакомства. Ширина совпадает с сеткой тем. */
 body.concept-mari #app .main #HM03 {padding-bottom:0}
 body.concept-mari #app .main #HM04 {
-  padding:clamp(28px,3vw,48px) 5% clamp(28px,3.8vw,52px);
+  padding:clamp(18px,2vw,26px) 5% 0;
   color:#412d40;
   background:transparent;
   border:0;
@@ -41,7 +41,7 @@ body.concept-mari #app .main #HM04 li p {
   #HM04 .therapy-steps li {display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
 }
 @media(max-width:700px) {
-  body.concept-mari #app .main #HM04 {padding:28px 7.5% 30px}
+  body.concept-mari #app .main #HM04 {padding:18px 7.5% 0}
   body.concept-mari #app .main #HM04 h2 {margin-bottom:20px;font-size:clamp(29px,8.35vw,39px);max-width:21ch;text-wrap:balance}
   #HM04 .therapy-steps {--disc:35px}
   #HM04 .therapy-steps ol {display:block}
@@ -63,4 +63,23 @@ body.concept-mari #app .main #HM04 li p {
   #HM04 .compact-steps li {padding-bottom:12px}
   #HM04 .compact-steps li:has([aria-expanded="false"]) p {display:none}
   body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) p {margin-top:5px}
+}
+
+/* Соседние разделы главной лежат на общей бумаге. */
+body.concept-mari #app .main:has(> #HM01) > .section {border-block:0 !important}
+body.concept-mari #app .main #HM03 ~ .section:not(#HM04) {padding-block:clamp(10px,1vw,14px)}
+body.concept-mari #app .main #HM04 + .section {padding-top:clamp(18px,2vw,26px)}
+
+#HM04 .compact-steps h3 button::after {
+  content:"";display:inline-block;width:.32em;height:.32em;margin:0 0 .16em .4em;
+  border:solid #a65c4c;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+#HM04 .compact-steps h3 button[aria-expanded="true"]::after {transform:rotate(225deg);vertical-align:-.1em}
+@media(min-width:701px) {
+  #HM04 .compact-steps:not(.phone-only) h3 span {display:none}
+  #HM04 .compact-steps:not(.phone-only) h3 button {
+    display:block;min-height:44px;width:100%;padding:0;border:0;border-radius:0;
+    background:transparent;color:inherit;text-align:center;font:inherit;line-height:inherit;
+  }
+  #HM04 .compact-steps:not(.phone-only) li:has([aria-expanded="false"]) p {display:none}
 }
