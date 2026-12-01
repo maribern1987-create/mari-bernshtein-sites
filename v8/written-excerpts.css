@@ -11,6 +11,25 @@ body.concept-mari #HM07_TEXT .media-rail .text-review-grid>.screenshot-slot{heig
 #HM07_TEXT .media-rail.text-rail .rail-arrow{top:50%!important;transform:translateY(-50%)!important}
 #HM07_TEXT .media-rail.text-rail .rail-prev{left:4px!important}
 #HM07_TEXT .media-rail.text-rail .rail-next{right:4px!important}
+/* Let the neighbouring excerpt enter the right page gutter on touch layouts. */
+@media (max-width:700px) {
+  #HM07_TEXT .media-rail.text-rail {
+    --rail-gap:12px;
+    --excerpt-peek:24px;
+    max-width:none;
+    margin-inline-end:-20px;
+  }
+  #HM07_TEXT .text-rail .media-track {
+    grid-auto-columns:calc(100% - var(--rail-gap) - var(--excerpt-peek));
+  }
+  #HM07_TEXT .media-rail.text-rail .rail-arrow {display:none;}
+  #HM07_TEXT .review-excerpt .written-excerpt-image {pointer-events:none;}
+}
+@media (min-width:600px) and (max-width:700px) {
+  #HM07_TEXT .text-rail .media-track {
+    grid-auto-columns:calc((100% - 2 * var(--rail-gap) - var(--excerpt-peek)) / 2);
+  }
+}
 dialog.review-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#f8f4f1}
 dialog.review-dialog[open]{display:flex;flex-direction:column}
 dialog.review-dialog::backdrop{background:rgba(20,14,18,.84)}
