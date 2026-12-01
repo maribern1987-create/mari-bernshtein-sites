@@ -4,7 +4,7 @@
     background: #fcf4ed;
   }
   body.concept-mari #app:has(.home-scene) {
-    background: #fcf4ed url("assets/mobile-watercolor-full-page.webp") center top / 100% 100% no-repeat;
+    background: #fcf4ed url("assets/mobile-reference-paper.webp") center top / 100% 100% no-repeat;
   }
   body.concept-mari #app:has(.home-scene)::before,
   body.concept-mari:has(.main > #HM01) .main > :is(#HM02, #HM03)::before,
