@@ -39,7 +39,7 @@ window.REVIEW_COVERS = {
     "fullSrc": "assets/video-clean/rita.mp4",
     "duration": "0:18",
     "name": "Маргарита",
-    "topic": "Как после разговора многое стало понятнее"
+    "topic": "Как после сессии многое стало понятно"
   },
   "assets/video-clean/IMG_6979.mp4": {
     "poster": "assets/review-covers/film40/IMG_6979.webp",
