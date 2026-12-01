@@ -368,3 +368,19 @@ body.concept-mari .main #HM02 .home-topic-grid>.topic-card:is(button) {
   /* Preserve the original line breaks in the mirror card at the larger text size. */
   #HM02 .home-topic-grid > .topic-card:nth-child(8) .sr-topic-hint {width:111.54%}
 }
+/* Fit the longer hints within the original two-column cards. */
+@media (min-width: 601px) and (max-width: 1150px) {
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:is(:nth-child(3), :nth-child(4)) .topic-copy {
+    padding-block: 4px !important;
+  }
+}
+
+/* At the start of the three-column layout the hint needs one more word per line. */
+@media (min-width: 1201px) and (max-width: 1260px) {
+  #HM02 .home-topic-grid > .topic-card:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5)) .sr-topic-hint {
+    width: 110%;
+  }
+  body.concept-mari .main #HM02 .home-topic-grid > .topic-card:is(:nth-child(4), :nth-child(5)) .topic-copy {
+    padding-block: 4px !important;
+  }
+}

@@ -1,7 +1,7 @@
 /* Схема под блоком знакомства. Ширина совпадает с сеткой тем. */
 body.concept-mari #app .main #HM03 {padding-bottom:0}
 body.concept-mari #app .main #HM04 {
-  padding:clamp(18px,2vw,26px) 5% 0;
+  padding-inline:5%;
   color:#412d40;
   background:transparent;
   border:0;
@@ -41,7 +41,7 @@ body.concept-mari #app .main #HM04 li p {
   #HM04 .therapy-steps li {display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
 }
 @media(max-width:700px) {
-  body.concept-mari #app .main #HM04 {padding:18px 7.5% 0}
+  body.concept-mari #app .main #HM04 {padding-inline:7.5%}
   body.concept-mari #app .main #HM04 h2 {margin-bottom:20px;font-size:clamp(29px,8.35vw,39px);max-width:21ch;text-wrap:balance}
   #HM04 .therapy-steps {--disc:35px}
   #HM04 .therapy-steps ol {display:block}
@@ -65,14 +65,29 @@ body.concept-mari #app .main #HM04 li p {
     background:transparent;color:inherit;text-align:left;font:inherit;line-height:1.18;
   }
   #HM04 .compact-steps li:not(:last-child) {padding-bottom:24px}
-  #HM04 .compact-steps li:has([aria-expanded="false"]) p {display:none}
-  body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) p {margin-top:5px}
 }
 
 /* Соседние разделы главной лежат на общей бумаге. */
 body.concept-mari #app .main:has(> #HM01) > .section {border-block:0 !important}
-body.concept-mari #app .main #HM03 ~ .section:not(#HM04) {padding-block:clamp(10px,1vw,14px)}
-body.concept-mari #app .main #HM04 + .section {padding-top:clamp(18px,2vw,26px)}
+body.concept-mari #app .main:has(> #HM01) {
+  --section-gap:calc(21px + clamp(12px,2vw,36px));
+  --section-heading:700 clamp(36px,3.45vw,50px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+}
+body.concept-mari #app .main #HM03 ~ .section {padding-block:var(--section-gap) 0}
+body.concept-mari #app .main #HM03 ~ .section > .inside > :first-child {margin-block-start:0}
+body.concept-mari #app .main #HM03 ~ .section > .inside > :last-child {margin-block-end:0}
+body.concept-mari #app .main #HM03 ~ .section > .inside > h2 {
+  font:var(--section-heading);letter-spacing:-.03em;
+}
+@media(min-width:601px) and (max-width:760px) {
+  body.concept-mari #app .main:has(> #HM01) {--section-gap:calc(18px + 2vw)}
+}
+@media(max-width:600px) {
+  body.concept-mari #app .main:has(> #HM01) {
+    --section-gap:30px;
+    --section-heading:700 clamp(25px,8.35vw,36px)/1.1 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+  }
+}
 
 #HM04 .compact-steps h3 button::after {
   content:"";display:inline-block;width:.32em;height:.32em;margin:0 0 .16em .4em;
@@ -88,25 +103,33 @@ body.concept-mari #app .main #HM04 + .section {padding-top:clamp(18px,2vw,26px)}
 }
 body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
 @media(min-width:701px) {
-  body.concept-mari #app .main #HM04:has(.compact-steps) {position:relative;z-index:2;overflow:visible}
   #HM04 .compact-steps li {cursor:pointer}
-  body.concept-mari #app .main #HM04 .compact-steps li > p {
-    position:absolute;z-index:2;top:calc(100% - 1px);left:50%;
-    box-sizing:border-box;width:min(100%,32ch);max-width:100%;margin:0;padding:14px 18px;
-    border:0;border-radius:20px;background:rgb(239 222 233 / 93%);
-    -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
-    box-shadow:0 5px 16px rgb(81 53 65 / 8%);text-align:left;cursor:text;
-    visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-3px);
-    transition:opacity 180ms ease,transform 180ms ease,visibility 0s linear 180ms;
-  }
-  body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) > p {
-    visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition-delay:0s;
-  }
   #HM04 .compact-steps li:has([aria-expanded="true"]) .step-number {border-color:#a65c4c;background:#f6e5d9}
 }
-@media(max-width:700px) and (prefers-reduced-motion:no-preference) {
+body.concept-mari #app .main #HM04:has(.compact-steps [aria-expanded="true"]) {
+  position:relative;z-index:3;overflow:visible;
+}
+#HM04 .compact-steps li:has([aria-expanded="true"]) {z-index:1}
+body.concept-mari #app .main #HM04 .compact-steps li > p {
+  position:absolute;z-index:1;display:none;box-sizing:border-box;
+  inset:100% 0 auto;width:min(100%,32ch);max-width:none;margin:0 auto;padding:14px 18px;
+  border-radius:20px;background:#ebd1d5;color:#422e3b;
+  -webkit-text-fill-color:currentColor;text-align:left;cursor:text;
+}
+body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) > p {
+  display:block;margin-block-start:0;
+}
+@media(max-width:700px) {
+  body.concept-mari #app .main #HM04 .compact-steps li > p {
+    grid-column:auto;grid-row:auto;
+    inset:calc(100% - 24px) 0 auto calc(var(--disc) + clamp(14px,5vw,25px));
+    width:auto;
+  }
+  body.concept-mari #app .main #HM04 .compact-steps li:last-child > p {top:100%}
+}
+@media(prefers-reduced-motion:no-preference) {
   #HM04 .compact-steps li:has([aria-expanded="true"]) > p {animation:step-description-in 180ms ease-out}
-  @keyframes step-description-in {from {opacity:0;transform:translateY(-3px)}}
+  @keyframes step-description-in {from {transform:translateY(-3px)}}
 }
 @media(prefers-reduced-motion:reduce) {
   body.concept-mari #app .main #HM04 .compact-steps li > p {transition:none}
@@ -114,7 +137,7 @@ body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
 
 /* Keep the adjacent headings on the same content column. */
 body.concept-mari #app .main #HM04 + #HM07_VIDEO {
-  padding:36px 5% 14px;
+  padding-inline:5%;isolation:isolate;
 }
 body.concept-mari #app .main #HM_CREDENTIALS {padding-inline:5%}
 body.concept-mari #app .main :is(#HM07_VIDEO,#HM_CREDENTIALS) > .inside {
@@ -124,6 +147,6 @@ body.concept-mari #app .main :is(#HM07_VIDEO,#HM_CREDENTIALS) > .inside > h2 {
   margin:0 0 24px;padding:0;text-align:left;
 }
 @media(max-width:700px) {
-  body.concept-mari #app .main #HM04 + #HM07_VIDEO {padding:28px 7.5% 14px}
+  body.concept-mari #app .main #HM04 + #HM07_VIDEO {padding-inline:7.5%}
   body.concept-mari #app .main #HM_CREDENTIALS {padding-inline:7.5%}
 }
