@@ -94,6 +94,7 @@ body.concept-mari #app #HM11 .question-copy p { margin:0 0 1.15em; max-width:56c
     column-gap: clamp(16px, 1.6vw, 24px);
   }
   body.concept-mari #app .main #HM11 .question-copy :is(h2,p) {max-width:none;width:100%;}
+  body.concept-mari #app .main #HM11 .question-copy h2 {text-wrap:wrap;}
   .question-contact .note-scene {justify-items:start;}
   body.concept-mari #app .main #HM11:has(.question-contact) {padding-top:clamp(24px,2.4vw,36px)!important;}
   .support-questions, .support-layout #HM_WHY {display:flex;flex-direction:column;}
