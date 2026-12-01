@@ -88,3 +88,44 @@ body.concept-mari #app .main #HM05 .method-choice:is(:hover,:focus-visible) {bor
 @media(max-width:480px){
   body.concept-mari #app .main #HM03 ~ :is(#HM_SESSION,#HM05) {padding-inline:20px!important;}
 }
+
+/* Compact price strip below credentials. The detailed table is used on the inner pages. */
+body.concept-mari #app .main #HM_CREDENTIALS + #HM06 {
+  padding:clamp(20px,2.1vw,32px) var(--mari-pad) 0;
+}
+body.concept-mari #app .main #HM06 > .inside {
+  display:block; width:min(100%,1320px); max-width:none; margin-inline:auto; padding:0;
+}
+body.concept-mari #app .main #HM03 ~ #HM06 > .inside > h2 {
+  margin:0; text-align:left; font:var(--section-heading); letter-spacing:-.03em;
+}
+#HM06 .home-prices {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  list-style:none; margin:clamp(16px,1.5vw,24px) 0 0; padding:0;
+}
+#HM06 .home-prices li {margin:0; padding:0; min-width:0;}
+#HM06 .home-prices li + li {border-left:1px solid #d5afa1;}
+body.concept-mari #app #HM06 .price-trigger {
+  display:grid; justify-items:center; align-content:center; gap:5px;
+  width:100%; min-height:76px; margin:0; padding:8px;
+  background:transparent; color:#442d40; border:0; border-radius:6px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  font:500 16px/1.35 Manrope,Arial,sans-serif;
+}
+#HM06 .price-trigger strong {font:700 clamp(27px,2.4vw,36px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;}
+#HM06 .price-trigger span::after {
+  content:""; display:inline-block; width:.34em; height:.34em; margin-left:.55em;
+  border:solid #a65c4c; border-width:0 1.5px 1.5px 0; transform:translateY(-.18em) rotate(45deg);
+}
+#HM06 .price-trigger[aria-expanded="true"] span::after {transform:rotate(225deg);}
+#HM06 .price-trigger:focus-visible {outline:2px solid #795764;outline-offset:-2px;}
+#HM06 .price-caption {display:none;}
+#HM06 .price-footer {margin-top:20px;}
+body.concept-mari #app #HM06 .price-footer p {margin:0; max-width:76ch;}
+body.concept-mari #app #HM06 .price-footer .actions {display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 0;}
+body.concept-mari #app .main #HM06 .price-footer a.button.quiet {--button-label:#442d40;--button-edge:var(--copper-line);}
+@media (max-width:700px) {
+  #HM06 .home-prices {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;}
+  #HM06 .home-prices li:nth-child(odd) {border-left:0;}
+  body.concept-mari #app .main #HM_CREDENTIALS + #HM06 {padding-inline:20px;}
+}
