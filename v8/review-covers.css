@@ -1,18 +1,97 @@
-/* UI26 editorial portrait covers: one neutral paper field and restrained type. */
-#HM07_VIDEO .review-covers .media-rail{box-sizing:border-box;max-width:800px;margin-inline:auto;padding-inline:48px}
-#HM07_VIDEO .review-covers .review-video-grid{grid-auto-columns:220px;gap:22px!important}
-#HM07_VIDEO .review-covers .review-video-grid>.round-review{flex:0 0 220px;width:220px;max-width:220px;align-self:stretch;padding:0!important}
-#HM07_VIDEO .review-covers .round-review-frame{position:relative;width:100%;margin:0;aspect-ratio:9/16!important;border-radius:12px;overflow:hidden;background:#f5efe8;box-shadow:none}
-#HM07_VIDEO .review-covers .round-review-frame video{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:auto!important;background:#f5efe8}
-#HM07_VIDEO .review-covers .round-play{position:absolute;inset:0;width:100%;height:100%;min-height:44px;border-radius:12px;background:transparent;display:block;padding:0;color:#513f4c;z-index:3}
-#HM07_VIDEO .review-covers .round-play span,#HM07_VIDEO .review-covers .round-review.is-playing .round-play span{position:absolute;left:calc(50% - 20px);top:88%;bottom:auto;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;font-size:13px;border:0;border-radius:50%;background:rgba(249,244,237,.94);color:#513f4c;box-shadow:none}
-#HM07_VIDEO .review-covers .review-poster-footer{position:absolute;z-index:2;inset:0;height:auto;padding:0;pointer-events:none;color:#493b3f;background:transparent}
-#HM07_VIDEO .review-covers .review-name{position:absolute;top:76%;left:0;transform:translateY(-50%);width:100%;text-align:center;font:600 23px/1.1 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif}
-#HM07_VIDEO .review-covers .round-review.is-playing .review-poster-footer{display:none}
-#HM07_VIDEO .review-covers .review-duration{position:absolute;top:88%;bottom:auto;left:calc(50% - 1px);transform:translateY(-50%);font:500 13px/1.25 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#665d56}
-#HM07_VIDEO .review-covers .review-caption{display:grid;gap:3px;padding:9px 2px 0;font-size:14px;line-height:1.35}
-#HM07_VIDEO .review-covers .review-caption span{color:#625d58}
-#HM07_VIDEO .review-covers .media-track{scrollbar-width:none}
-#HM07_VIDEO .review-covers .media-track::-webkit-scrollbar{display:none}
-@media(max-width:700px){#HM07_VIDEO .review-covers .media-rail{max-width:100%;margin-left:0;padding:0}#HM07_VIDEO .review-covers .review-video-grid>.round-review{flex-basis:210px;width:210px;max-width:210px}#HM07_VIDEO .review-covers .rail-arrow{display:none}#HM07_VIDEO .review-covers .media-track{overflow-x:auto;overscroll-behavior-inline:contain}}
-@media(max-width:700px){#HM07_VIDEO .review-covers .review-video-grid{grid-auto-columns:210px;gap:14px!important}}
+/* Each still is a photograph from the corresponding film. Names sit on the page. */
+#HM07_VIDEO .review-covers .media-rail {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  --film-gap: clamp(12px, 1.3vw, 20px);
+}
+#HM07_VIDEO .review-video-grid {
+  --columns: 3;
+  grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--film-gap)) / var(--columns));
+  gap: var(--film-gap) !important;
+}
+@container (min-width: 760px) { #HM07_VIDEO .review-video-grid { --columns: 4; } }
+@container (min-width: 940px) { #HM07_VIDEO .review-video-grid { --columns: 5; } }
+@container (min-width: 1180px) { #HM07_VIDEO .review-video-grid { --columns: 6; } }
+#HM07_VIDEO .review-video-grid > .round-review {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  align-self: stretch;
+  text-align: left;
+}
+#HM07_VIDEO .round-review-frame {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #392e35;
+  box-shadow: none;
+}
+#HM07_VIDEO .round-review-frame video {
+  object-fit: contain !important;
+  aspect-ratio: auto !important;
+  background: #392e35;
+}
+#HM07_VIDEO .review-still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  pointer-events: none;
+}
+#HM07_VIDEO .round-review.is-playing .review-still { visibility: hidden; }
+#HM07_VIDEO .round-play {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  border-radius: inherit;
+  padding: 12px;
+  background: transparent;
+}
+#HM07_VIDEO .round-play .review-play-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  gap: 7px;
+  width: auto;
+  height: 32px;
+  padding: 0 11px;
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #463541;
+  color: #fff6f1;
+  opacity: 1;
+  box-shadow: none;
+}
+#HM07_VIDEO .round-play:hover .review-play-label,
+#HM07_VIDEO .round-play:focus-visible .review-play-label { background: #593c50; }
+#HM07_VIDEO .round-play .review-play-label,
+#HM07_VIDEO .round-play .review-play-label :is(svg,path,time) {
+  color: #fff6f1 !important;
+  -webkit-text-fill-color: #fff6f1 !important;
+}
+#HM07_VIDEO .round-play .review-play-label svg path { fill: currentColor; }
+#HM07_VIDEO .round-play:focus-visible { outline-offset: -4px; outline: 2px solid #fff4ed; }
+#HM07_VIDEO .review-duration { font: 600 13px/1 Manrope,Arial,sans-serif; font-variant-numeric: tabular-nums; }
+#HM07_VIDEO .review-byline { padding: 10px 0 0; }
+#HM07_VIDEO .review-name {
+  display: block;
+  color: #492e43;
+  font: 600 clamp(22px,1.8vw,27px)/1.08 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+}
+#HM07_VIDEO .review-caption { margin: 4px 0 0; color: #594b51; font: 400 14px/1.45 Manrope,Arial,sans-serif; }
+#HM07_VIDEO .clip-error { z-index: 2; }
+#HM07_VIDEO .media-rail .rail-arrow { top: clamp(75px, 10.5vw, 156px); }
+@media (max-width: 700px) {
+  #HM07_VIDEO .review-video-grid { grid-auto-columns: clamp(168px, 59vw, 236px); }
+  #HM07_VIDEO .media-rail .rail-arrow { display: none; }
+}

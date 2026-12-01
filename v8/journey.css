@@ -24,7 +24,7 @@ body.concept-mari #app .main #HM04 h2 {
 #HM04 .step-curve .down {display:none}
 #HM04 .step-number {
   position:relative;display:grid;place-items:center;margin:0 auto 10px;width:var(--disc);height:var(--disc);
-  border:1.35px solid var(--wire);border-radius:50%;background:#fff8f1;color:#4c3248;
+  border:1.35px solid var(--wire);border-radius:50%;background:#f2dedc;color:#4c3248;
   font:600 clamp(17px,1.45vw,21px)/1 Georgia,serif;font-variant-numeric:lining-nums;
 }
 body.concept-mari #app .main #HM04 h3 {
@@ -102,9 +102,11 @@ body.concept-mari #app .main #HM03 ~ .section > .inside > h2 {
   }
 }
 body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
-@media(min-width:701px) {
-  #HM04 .compact-steps li {cursor:pointer}
-  #HM04 .compact-steps li:has([aria-expanded="true"]) .step-number {border-color:#a65c4c;background:#f6e5d9}
+@media(min-width:701px) { #HM04 .compact-steps li {cursor:pointer} }
+#HM04 .compact-steps li:has([aria-expanded="true"]) .step-number,
+#HM04 .therapy-steps li:focus-within .step-number {border-color:#a65c4c;background:#ebc7ce}
+@media(hover:hover) {
+  #HM04 .therapy-steps li:hover .step-number {border-color:#a65c4c;background:#ebc7ce}
 }
 body.concept-mari #app .main #HM04:has(.compact-steps [aria-expanded="true"]) {
   position:relative;z-index:3;overflow:visible;
