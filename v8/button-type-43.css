@@ -1,0 +1,19 @@
+/* One label style across the header, page actions and form dialogs. */
+body.concept-mari :is(.button, button.primary, button.quiet, button.textlink,
+  button.nav-disclosure, button.intro-play, input[type="submit"], #menu-toggle) {
+  font: 600 1rem/1.35 Manrope, Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+body.concept-mari :is(.button, button.primary, button.quiet, button.intro-play) {
+  max-inline-size: 100%;
+}
+@media (max-width: 700px) {
+  body.concept-mari #app .site-header :is(.header-book, #menu-toggle) {
+    min-block-size: 44px;
+    white-space: nowrap;
+  }
+  body.concept-mari .main :is(.button, button.primary, button.quiet) {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
