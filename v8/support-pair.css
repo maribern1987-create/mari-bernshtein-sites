@@ -58,6 +58,7 @@ body.concept-mari #app #HM08 .support-accordion p {
   color: #463c42; font: 400 1rem/1.53 Manrope,Arial,sans-serif;
 }
 .support-reasons {display: grid; align-content:start; gap:12px}
+.support-reasons strong {font-weight:700}
 .support-reasons > p {position:relative; padding-left: 29px; text-align:left}
 .support-reasons > p::before {
   content:""; position:absolute; left:3px; top:.37em; width:8px; height:15px;
