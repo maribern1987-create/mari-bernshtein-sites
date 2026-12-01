@@ -47,9 +47,19 @@ body.concept-mari #app .main #HM_SESSION .session-reading {
   display:flex; flex-wrap:wrap; gap:9px 12px; justify-content:flex-start; margin:14px 0 0;
 }
 body.concept-mari #app .main #HM05 > .inside {display:block;}
+#HM05 {isolation:isolate;}
 #HM05 .therapy-methods {
+  position:relative;
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px; margin:20px 0 0; padding:0; list-style:none;
+}
+/* Place a quiet part of the existing watercolor sheet behind the whole row.
+   Feather into the surrounding painting beyond the card outlines. */
+#HM05 .therapy-methods::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  inset:-88px max(-4vw,-56px) -80px;
+  background:url("assets/watercolor-page-cycle.webp") center 12% / max(100%,1080px) auto no-repeat;
+  mask-image:radial-gradient(ellipse 50% 50%, #000 58%, rgb(0 0 0 / .96) 73%, transparent);
 }
 #HM05 .therapy-methods li {margin:0; padding:0; min-width:0;}
 body.concept-mari #app .main #HM05 .method-choice {
@@ -57,7 +67,7 @@ body.concept-mari #app .main #HM05 .method-choice {
   align-items:center; gap:clamp(10px,1.3vw,20px);
   height:100%; min-height:78px; padding:12px clamp(12px,1.2vw,20px);
   border:1px solid var(--copper-line); border-radius:12px;
-  background:var(--paper, #f9f4ed); color:#492e43; text-decoration:none; text-align:left;
+  background:transparent; color:#492e43; text-decoration:none; text-align:left;
   font:600 clamp(21px,1.75vw,27px)/1.12 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
 }
 #HM05 .method-choice .therapy-icon {width:clamp(40px,3.5vw,50px); height:auto; aspect-ratio:1; margin:auto; color:#694657;}
