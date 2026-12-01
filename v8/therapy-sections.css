@@ -113,7 +113,7 @@ body.concept-mari #app #HM06 .price-trigger {
   font:500 16px/1.35 Manrope,Arial,sans-serif;
 }
 #HM06 .price-trigger strong {
-  font:700 clamp(23px,2.1vw,32px)/1.2 Manrope,Arial,sans-serif;
+  font:inherit; font-size:clamp(23px,2.1vw,32px); line-height:1.2;
   font-variant-numeric:lining-nums tabular-nums; white-space:nowrap;
 }
 #HM06 .price-trigger span {
