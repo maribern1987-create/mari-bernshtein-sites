@@ -1,0 +1,107 @@
+/* One reading group, with two independently addressable sections. */
+body.concept-mari #app .main #HM08.support-pair {
+  background: transparent !important;
+  padding: clamp(32px, 4vw, 64px) var(--mari-pad) 0 !important;
+  border: 0;
+  min-height: 0;
+}
+.support-layout, .question-contact {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 76px);
+}
+body.concept-mari #app .support-layout #HM_WHY {
+  margin: 0;
+  padding: 0 0 0 clamp(24px, 3.2vw, 52px) !important;
+  border: 0;
+  border-inline-start: 1px solid #cba99b;
+  background: transparent !important;
+  min-height: 0;
+}
+body.concept-mari #app .support-layout #HM_WHY::before,
+body.concept-mari #app .support-layout #HM_WHY::after { content: none !important; }
+body.concept-mari #app .main :is(#HM08.support-pair, #HM11 .question-contact) h2 {
+  margin: 0 0 .58em;
+  max-width: none;
+  text-align: left;
+  font: 700 clamp(32px, 3.05vw, 46px)/1.07 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+  letter-spacing: -.025em;
+  color: #442d40;
+}
+.support-accordion { display: grid; gap: 7px; }
+body.concept-mari #app #HM08 .support-accordion details {
+  padding: 0; margin: 0;
+  border: 1px solid #858d771f; border-radius: 9px;
+  background: linear-gradient(110deg, #e1e2d4, #e8e5d7);
+  overflow: hidden;
+}
+body.concept-mari #app #HM08 .support-accordion summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  margin: 0; padding: 13px 17px; min-height: 48px;
+  font: 600 clamp(19px, 1.55vw, 23px)/1.16 "Cormorant Garamond",Georgia,serif;
+  color: #392e37; cursor: pointer; list-style: none;
+}
+.support-accordion summary::-webkit-details-marker {display: none}
+.support-accordion summary::after {
+  content: ""; flex: 0 0 15px; height: 15px;
+  background: linear-gradient(#694555,#694555) center / 100% 1.5px no-repeat,
+              linear-gradient(#694555,#694555) center / 1.5px 100% no-repeat;
+}
+.support-accordion details[open] summary::after { background-size: 100% 1.5px, 0 0; }
+.support-accordion summary:focus-visible { outline: 2px solid #795764; outline-offset: -4px; border-radius: 8px; }
+@media (hover:hover) { .support-accordion summary:hover { background-color: #b6bf9a30; } }
+body.concept-mari #app #HM08 .support-accordion p {
+  margin: 0; padding: 0 18px 17px;
+  color: #463c42; font: 400 1rem/1.53 Manrope,Arial,sans-serif;
+}
+.support-reasons {display: grid; gap: clamp(16px,1.7vw,24px)}
+.support-reasons > div {position:relative; padding-left: 29px; text-align:left}
+.support-reasons > div::before {
+  content:""; position:absolute; left:3px; top:.37em; width:8px; height:15px;
+  border:solid #be725c; border-width:0 2px 2px 0; transform:rotate(42deg);
+}
+body.concept-mari #app #HM08 #HM_WHY .support-reasons h3 {
+  font: 700 clamp(22px,1.9vw,29px)/1.08 "Cormorant Garamond",Georgia,serif;
+  color:#483343; margin:0 0 5px; max-width:none; text-align:left;
+}
+body.concept-mari #app #HM08 #HM_WHY .support-reasons p {
+  font:400 1rem/1.5 Manrope,Arial,sans-serif; color:#51454b;
+  margin:0; max-width:55ch; text-align:left;
+}
+
+body.concept-mari #app .main #HM11:has(.question-contact) {
+  padding: clamp(38px, 4.5vw, 72px) var(--mari-pad) clamp(30px, 3vw, 52px) !important;
+  background: transparent !important;
+}
+body.concept-mari #app #HM11:has(.question-contact) > .inside {
+  width:min(100%,1320px); max-width:1320px; display:block; margin-inline:auto; padding:0;
+}
+.question-contact { align-items:center; }
+.question-copy {min-width:0}
+body.concept-mari #app .main #HM11 .question-copy h2 {max-width:19ch;}
+.question-actions {display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center;}
+.question-actions > * {margin:0; white-space:normal;}
+body.concept-mari #app #HM11 .question-copy p { margin:0 0 1.15em; max-width:56ch; color:#51454b; font:400 1rem/1.58 Manrope,Arial,sans-serif; text-align:left; }
+.note-scene {display:grid;place-items:center;min-width:0;}
+.note-scene img {display:block;width:min(100%,520px);height:auto;}
+.faq-question-action {padding-top:16px;}
+@media(min-width:801px) {
+  .support-questions, .support-layout #HM_WHY {display:flex;flex-direction:column;}
+  .faq-question-action {margin-top:auto;}
+  .support-reasons {flex:1;align-content:space-between;}
+}
+@media(max-width:800px){
+  .support-layout,.question-contact {grid-template-columns:1fr}
+  .support-layout {row-gap:30px}
+  body.concept-mari #app .support-layout #HM_WHY {border:0; padding:0!important}
+  .question-contact {row-gap:14px}
+  .note-scene {width:min(100%,460px);margin-inline:auto;}
+}
+@media(max-width:480px){
+  body.concept-mari #app .main #HM08.support-pair,
+  body.concept-mari #app .main #HM11:has(.question-contact) {padding-inline:20px!important}
+  body.concept-mari #app #HM08 .support-accordion summary {padding:12px 14px}
+  .question-actions {align-items:flex-start; flex-direction:column}
+}

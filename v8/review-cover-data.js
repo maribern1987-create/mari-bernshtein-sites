@@ -20,12 +20,12 @@ window.REVIEW_COVERS = {
     "name": "Саша",
     "topic": "О любимой работе и переменах в личных отношениях"
   },
-  "assets/video-clean/IMG_6974.mp4": {
-    "poster": "assets/review-covers/film40/IMG_6974.webp",
-    "fullSrc": "assets/review-full/IMG_6974.mp4",
-    "duration": "0:51",
-    "name": "Екатерина",
-    "topic": "Когда на сессии понимают с полуслова"
+  "assets/video-clean/unique-20261105.mp4": {
+    "poster": "assets/review-covers/film40/unique-20261105.webp",
+    "fullSrc": "assets/review-full/unique-20261105.mp4",
+    "duration": "3:18",
+    "name": "Александра",
+    "topic": "О том, как отпустить контроль и довериться себе"
   },
   "assets/video-clean/IMG_6977.mp4": {
     "poster": "assets/review-covers/film40/IMG_6977.webp",
@@ -34,12 +34,12 @@ window.REVIEW_COVERS = {
     "name": "Карина",
     "topic": "Как выражать чувства и находить силы на творчество"
   },
-  "assets/video-clean/IMG_6978.mp4": {
-    "poster": "assets/review-covers/film40/IMG_6978.webp",
-    "fullSrc": "assets/review-full/IMG_6978.mp4",
-    "duration": "0:26",
-    "name": "Олеся",
-    "topic": "О спокойных сессиях, где можно говорить без страха осуждения"
+  "assets/video-clean/rita.mp4": {
+    "poster": "assets/review-covers/film40/rita.webp",
+    "fullSrc": "assets/video-clean/rita.mp4",
+    "duration": "0:18",
+    "name": "Маргарита",
+    "topic": "Как после разговора многое стало понятнее"
   },
   "assets/video-clean/IMG_6979.mp4": {
     "poster": "assets/review-covers/film40/IMG_6979.webp",
@@ -55,19 +55,19 @@ window.REVIEW_COVERS = {
     "name": "Алина",
     "topic": "О визуализации и мыслях после сессии"
   },
-  "assets/video-clean/unique-20261105.mp4": {
-    "poster": "assets/review-covers/film40/unique-20261105.webp",
-    "fullSrc": "assets/review-full/unique-20261105.mp4",
-    "duration": "3:18",
-    "name": "Александра",
-    "topic": "О том, как отпустить контроль и довериться себе"
+  "assets/video-clean/IMG_6974.mp4": {
+    "poster": "assets/review-covers/film40/IMG_6974.webp",
+    "fullSrc": "assets/review-full/IMG_6974.mp4",
+    "duration": "0:51",
+    "name": "Екатерина",
+    "topic": "Когда на сессии понимают с полуслова"
   },
-  "assets/video-clean/rita.mp4": {
-    "poster": "assets/review-covers/film40/rita.webp",
-    "fullSrc": "assets/video-clean/rita.mp4",
-    "duration": "0:18",
-    "name": "Маргарита",
-    "topic": "Как после разговора многое стало понятнее"
+  "assets/video-clean/IMG_6978.mp4": {
+    "poster": "assets/review-covers/film40/IMG_6978.webp",
+    "fullSrc": "assets/review-full/IMG_6978.mp4",
+    "duration": "0:26",
+    "name": "Олеся",
+    "topic": "О спокойных сессиях, где можно говорить без страха осуждения"
   }
 };
 
