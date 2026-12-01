@@ -1,19 +1,16 @@
-/* Written excerpts: compact six-line previews and accessible full-screen reading. */
+/* Written excerpts: fully clickable six-line cards and accessible full-screen reading. */
 body.concept-mari #app .main #HM07_TEXT{padding-inline:var(--mari-pad)!important}
 body.concept-mari #app .main #HM07_TEXT>.inside{width:min(100%,1320px);max-width:none;margin-inline:auto;padding-inline:0}
 body.concept-mari #app .main #HM07_TEXT>.inside>h2{text-align:left!important}
 #HM07_TEXT .media-rail .media-track{padding:12px 0 16px!important;scroll-padding-inline:0;touch-action:pan-x pan-y}
 #HM07_TEXT .media-rail .text-review-grid>.screenshot-slot{height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .review-excerpt{display:grid;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto;align-items:stretch;width:100%;height:auto;min-height:0!important;padding:0!important;border:1px solid #d7cbd2!important;border-radius:13px!important;background:#fffdfa!important;overflow:hidden;box-shadow:0 4px 8px rgba(74,41,67,.16),0 1px 3px rgba(53,35,43,.1);cursor:pointer}
-#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .written-excerpt-image{grid-column:1;grid-row:1;display:block;width:100%;height:auto;min-width:0;aspect-ratio:580/252;position:relative;overflow:hidden;border-radius:12px 0 0 12px}
-#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .written-excerpt-action{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;align-self:stretch;width:36px;min-height:0;padding:0;color:#4a2943;background:transparent;border-left:1px solid rgba(74,41,67,.1)}
-#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .written-excerpt-action svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .review-excerpt{display:block;width:100%;height:auto;min-height:0!important;padding:0!important;border:1px solid #d7cbd2!important;border-radius:13px!important;background:#fffdfa!important;overflow:hidden;box-shadow:0 4px 8px rgba(74,41,67,.16),0 1px 3px rgba(53,35,43,.1);cursor:pointer}
+#HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .written-excerpt-image{display:block;width:100%;height:auto;min-width:0;aspect-ratio:580/252;position:relative;overflow:hidden;border-radius:12px}
 #HM07_TEXT .media-rail .text-review-grid>.screenshot-slot .review-excerpt:focus-visible{outline:3px solid #4a2943;outline-offset:3px}
 #HM07_TEXT .media-rail.text-rail{padding-top:54px}
 #HM07_TEXT .media-rail.text-rail .rail-arrow{top:27px!important;transform:translateY(-50%)!important}
 #HM07_TEXT .media-rail.text-rail .rail-prev{left:0!important}
 #HM07_TEXT .media-rail.text-rail .rail-next{right:0!important}
-#HM07_TEXT .written-excerpt-hint{margin:4px 0 0;color:#4a2943;font:500 14px/1.5 Manrope,Arial,sans-serif;text-align:center}
 dialog.review-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#f8f4f1}
 dialog.review-dialog[open]{display:flex;flex-direction:column}
 dialog.review-dialog::backdrop{background:rgba(20,14,18,.84)}
