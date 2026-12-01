@@ -30,12 +30,6 @@
     box-shadow: 0 0 0 3px #a65c4c42;
   }
 
-  #HM04 .compact-steps li:hover:not(:has(> p:hover)) h3 button {
-    text-decoration: underline;
-    text-decoration-color: #a65c4c8c;
-    text-underline-offset: .2em;
-  }
-
   #HM07_VIDEO .round-review:not(.is-playing):hover .review-play-label {
     box-shadow: 0 2px 12px #29202e66;
   }

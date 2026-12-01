@@ -35,7 +35,7 @@ window.REVIEW_COVERS = {
     "topic": "Как выражать чувства и находить силы на творчество"
   },
   "assets/video-clean/rita.mp4": {
-    "poster": "assets/review-covers/film40/rita.webp",
+    "poster": "assets/review-covers/film53/rita.webp",
     "fullSrc": "assets/video-clean/rita.mp4",
     "duration": "0:18",
     "name": "Маргарита",

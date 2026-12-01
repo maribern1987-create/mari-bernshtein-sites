@@ -57,7 +57,7 @@ body.concept-mari #app #HM08 .support-accordion p {
   margin: 0; padding: 0 18px 17px;
   color: #463c42; font: 400 1rem/1.53 Manrope,Arial,sans-serif;
 }
-.support-reasons {display: grid; gap: clamp(16px,1.7vw,24px)}
+.support-reasons {display: grid; align-content:start; gap:12px}
 .support-reasons > div {position:relative; padding-left: 29px; text-align:left}
 .support-reasons > div::before {
   content:""; position:absolute; left:3px; top:.37em; width:8px; height:15px;
@@ -112,8 +112,6 @@ body.concept-mari #app .main #HM11 .request-guide-link {
   .question-contact .note-scene {justify-items:start;}
   body.concept-mari #app .main #HM11:has(.question-contact) {padding-top:clamp(24px,2.4vw,36px)!important;}
   .support-questions, .support-layout #HM_WHY {display:flex;flex-direction:column;}
-  .faq-question-action {margin-top:auto;}
-  .support-reasons {flex:1;align-content:space-between;}
 }
 @media(max-width:800px){
   .support-layout,.question-contact {grid-template-columns:1fr}
