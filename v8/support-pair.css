@@ -6,11 +6,12 @@ body.concept-mari #app .main #HM08.support-pair {
   min-height: 0;
 }
 .support-layout, .question-contact {
+  --support-gap: clamp(32px, 5vw, 76px);
   width: min(100%, 1320px);
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: clamp(32px, 5vw, 76px);
+  column-gap: var(--support-gap);
 }
 body.concept-mari #app .support-layout #HM_WHY {
   margin: 0;
@@ -88,6 +89,13 @@ body.concept-mari #app #HM11 .question-copy p { margin:0 0 1.15em; max-width:56c
 .note-scene img {display:block;width:min(100%,520px);height:auto;}
 .faq-question-action {padding-top:16px;}
 @media(min-width:801px) {
+  .question-contact {
+    grid-template-columns: calc((100% - var(--support-gap)) / 2) minmax(0, 1fr);
+    column-gap: clamp(16px, 1.6vw, 24px);
+  }
+  body.concept-mari #app .main #HM11 .question-copy :is(h2,p) {max-width:none;width:100%;}
+  .question-contact .note-scene {justify-items:start;}
+  body.concept-mari #app .main #HM11:has(.question-contact) {padding-top:clamp(24px,2.4vw,36px)!important;}
   .support-questions, .support-layout #HM_WHY {display:flex;flex-direction:column;}
   .faq-question-action {margin-top:auto;}
   .support-reasons {flex:1;align-content:space-between;}
