@@ -4,7 +4,7 @@
     background: #fcf4ed;
   }
   body.concept-mari #app:has(.home-scene) {
-    background: #fcf4ed url("assets/mobile-rose-wash-41.webp") center top / 100% 100% no-repeat;
+    background: #fcf4ed url("assets/mobile-rose-sage-42.webp") center top / 100% 100% no-repeat;
   }
   body.concept-mari #app:has(.home-scene)::before,
   body.concept-mari:has(.main > #HM01) .main > :is(#HM02, #HM03)::before,
@@ -15,5 +15,13 @@
   body.concept-mari:has(.main > #HM01) .main > :is(#HM02, #HM03),
   body.concept-mari:has(.main > #HM01) .footer {
     background: transparent !important;
+  }
+  body.concept-mari #app:has(.home-scene) .footer #HM12 .footer-socials {
+    background: url("assets/mobile-sage-sprig-42.webp") right center / auto 94% no-repeat;
+  }
+}
+@media (max-width: 350px) {
+  body.concept-mari #app:has(.home-scene) .footer #HM12 .footer-socials {
+    background-size: auto 74%;
   }
 }
