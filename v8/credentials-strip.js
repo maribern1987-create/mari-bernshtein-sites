@@ -11,12 +11,16 @@
         <img src="${esc(doc.src)}" alt="${esc(doc.label)}" loading="lazy" draggable="false" decoding="async">
       </button>`).join('');
     return `<section class="cs-widget" data-credentials-strip aria-label="${esc(label)}">
-      <div class="cs-controls">
+      <div class="cs-controls" aria-label="Перелистывание документов">
         <button type="button" class="cs-arrow" data-cs-step="-1" aria-label="Документы: назад">←</button>
-        <span class="cs-count" aria-live="polite">1–${Math.min(5, docs.length)} из ${docs.length}</span>
         <button type="button" class="cs-arrow" data-cs-step="1" aria-label="Документы: дальше">→</button>
       </div>
       <div class="cs-track" id="${id}" role="region" tabindex="0" aria-label="${esc(label)}. Лента документов">${cards}</div>
+      <div class="cs-dots" role="group" aria-label="Положение в ленте документов">
+        <button type="button" class="cs-dot is-active" data-cs-position="0" aria-label="Показать начало ленты" aria-controls="${id}" aria-pressed="true"></button>
+        <button type="button" class="cs-dot" data-cs-position="1" aria-label="Показать середину ленты" aria-controls="${id}" aria-pressed="false"></button>
+        <button type="button" class="cs-dot" data-cs-position="2" aria-label="Показать конец ленты" aria-controls="${id}" aria-pressed="false"></button>
+      </div>
       <dialog class="cs-dialog" aria-label="Просмотр документа">
         <button type="button" class="cs-close" aria-label="Закрыть просмотр">Закрыть <span aria-hidden="true">×</span></button>
         <img class="cs-large" alt="">
@@ -32,22 +36,20 @@
       const dialog = widget.querySelector('.cs-dialog');
       const large = widget.querySelector('.cs-large');
       const caption = widget.querySelector('.cs-caption');
-      const count = widget.querySelector('.cs-count');
       const arrows = [...widget.querySelectorAll('[data-cs-step]')];
+      const dots = [...widget.querySelectorAll('[data-cs-position]')];
       let opener = null;
 
       const updateRail = () => {
         const max = Math.max(0, track.scrollWidth - track.clientWidth);
         arrows[0].disabled = track.scrollLeft <= 2;
         arrows[1].disabled = track.scrollLeft >= max - 2;
-        const card = track.querySelector('.cs-card');
-        if (card && count) {
-          const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-          const step = card.getBoundingClientRect().width + gap;
-          const first = Math.min(track.children.length, Math.max(1, Math.floor(track.scrollLeft / step) + 1));
-          const visible = Math.max(1, Math.ceil(track.clientWidth / step));
-          count.textContent = `${first}–${Math.min(track.children.length, first + visible - 1)} из ${track.children.length}`;
-        }
+        const activePosition = max > 2 ? Math.round((track.scrollLeft / max) * 2) : 0;
+        dots.forEach((dot, index) => {
+          const active = index === activePosition;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-pressed', String(active));
+        });
       };
       const sizePreview = () => {
         const ratio = large.naturalWidth / (large.naturalHeight || 1);
@@ -80,6 +82,12 @@
         if (step) {
           const card = track.querySelector('.cs-card');
           track.scrollBy({left: Number(step.dataset.csStep) * ((card?.getBoundingClientRect().width || 150) + 12), behavior: 'smooth'});
+          return;
+        }
+        const position = event.target.closest('[data-cs-position]');
+        if (position) {
+          const max = Math.max(0, track.scrollWidth - track.clientWidth);
+          track.scrollTo({left: max * (Number(position.dataset.csPosition) / 2), behavior: 'smooth'});
           return;
         }
         const trigger = event.target.closest('[data-cs-open]');
