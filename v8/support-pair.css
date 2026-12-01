@@ -88,6 +88,20 @@ body.concept-mari #app #HM11 .question-copy p { margin:0 0 1.15em; max-width:56c
 .note-scene {display:grid;place-items:center;min-width:0;}
 .note-scene img {display:block;width:min(100%,520px);height:auto;}
 .faq-question-action {padding-top:16px;}
+body.concept-mari #app .main #HM08 .faq-question-action p {
+  margin:0 0 10px;
+  color:#483343;
+  font:600 clamp(21px,1.8vw,26px)/1.2 "Cormorant Garamond",Georgia,serif;
+}
+body.concept-mari #app .main #HM08 .faq-question-action .primary {
+  --button-label:#25262b;
+  color:var(--button-label);
+}
+body.concept-mari #app .main #HM11 .request-guide-link {
+  color:var(--plum);
+  text-align:center;
+  white-space:normal;
+}
 @media(min-width:801px) {
   .question-contact {
     grid-template-columns: calc((100% - var(--support-gap)) / 2) minmax(0, 1fr);
