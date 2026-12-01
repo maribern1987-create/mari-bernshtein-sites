@@ -47,7 +47,12 @@ body.concept-mari #app .main #HM04 li p {
   #HM04 .therapy-steps ol {display:block}
   #HM04 .therapy-steps li {text-align:left;display:grid;grid-template-columns:var(--disc) minmax(0,1fr);column-gap:clamp(14px,5vw,25px);padding-bottom:21px}
   #HM04 .therapy-steps li:last-child {padding-bottom:0}
-  #HM04 .step-curve {top:calc(var(--disc)/2);left:calc(var(--disc)/2 - 12px);height:100%;width:24px}
+  #HM04 .step-curve {
+    top:calc(var(--disc) - 1px);left:calc(var(--disc)/2 - 16px);
+    height:calc(100% - var(--disc) + 2px);width:32px;
+  }
+  #HM04 li:nth-child(even) .step-curve {transform:scaleX(-1)}
+  #HM04 .step-curve path {stroke-width:1}
   #HM04 .step-curve .across {display:none}
   #HM04 .step-curve .down {display:block}
   #HM04 .step-number {grid-column:1;grid-row:1 / span 2;margin:0}
@@ -56,11 +61,10 @@ body.concept-mari #app .main #HM04 li p {
   #HM04 .compact-steps h3 span {display:none}
   body.concept-mari #app .main #HM04 .compact-steps h3 {margin:0}
   #HM04 .compact-steps h3 button {
-    display:block;width:100%;min-height:44px;padding:4px 0 10px;border:0;border-bottom:1px solid #d5b9ab;border-radius:0;
+    display:block;width:100%;min-height:44px;padding:4px 0 10px;border:0;border-radius:0;
     background:transparent;color:inherit;text-align:left;font:inherit;line-height:1.18;
   }
-  #HM04 .compact-steps li:last-child h3 button {border-bottom-color:transparent}
-  #HM04 .compact-steps li {padding-bottom:12px}
+  #HM04 .compact-steps li:not(:last-child) {padding-bottom:24px}
   #HM04 .compact-steps li:has([aria-expanded="false"]) p {display:none}
   body.concept-mari #app .main #HM04 .compact-steps li:has([aria-expanded="true"]) p {margin-top:5px}
 }
@@ -112,12 +116,14 @@ body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {text-align:left}
 body.concept-mari #app .main #HM04 + #HM07_VIDEO {
   padding:36px 5% 14px;
 }
-body.concept-mari #app .main #HM07_VIDEO > .inside {
+body.concept-mari #app .main #HM_CREDENTIALS {padding-inline:5%}
+body.concept-mari #app .main :is(#HM07_VIDEO,#HM_CREDENTIALS) > .inside {
   width:100%;max-width:1320px;margin-inline:auto;padding-inline:0;
 }
-body.concept-mari #app .main #HM07_VIDEO > .inside > h2 {
+body.concept-mari #app .main :is(#HM07_VIDEO,#HM_CREDENTIALS) > .inside > h2 {
   margin:0 0 24px;padding:0;text-align:left;
 }
 @media(max-width:700px) {
   body.concept-mari #app .main #HM04 + #HM07_VIDEO {padding:28px 7.5% 14px}
+  body.concept-mari #app .main #HM_CREDENTIALS {padding-inline:7.5%}
 }
