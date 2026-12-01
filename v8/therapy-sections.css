@@ -68,7 +68,7 @@ body.concept-mari #app .main #HM05 .method-choice {
   height:100%; min-height:78px; padding:12px clamp(12px,1.2vw,20px);
   border:1px solid var(--copper-line); border-radius:12px;
   background:transparent; color:#492e43; text-decoration:none; text-align:left;
-  font:600 clamp(21px,1.75vw,27px)/1.12 "Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;
+  font:500 clamp(16px,1.3vw,20px)/1.35 Manrope,Arial,sans-serif;
 }
 #HM05 .method-choice .therapy-icon {width:clamp(40px,3.5vw,50px); height:auto; aspect-ratio:1; margin:auto; color:#694657;}
 #HM05 .method-choice .method-label {padding-left:clamp(10px,1.3vw,20px);border-left:1px solid #cdb5aa;}
@@ -90,6 +90,7 @@ body.concept-mari #app .main #HM05 .method-choice:is(:hover,:focus-visible) {bor
 }
 
 /* Compact price strip below credentials. The detailed table is used on the inner pages. */
+#HM_CREDENTIALS .cs-dots {display:none;}
 body.concept-mari #app .main #HM_CREDENTIALS + #HM06 {
   padding:clamp(20px,2.1vw,32px) var(--mari-pad) 0;
 }
