@@ -56,14 +56,14 @@ window.REVIEW_COVERS = {
     "topic": "О визуализации и мыслях после сессии"
   },
   "assets/video-clean/IMG_6974.mp4": {
-    "poster": "assets/review-covers/transparent-107/IMG_6974.webp",
+    "poster": "assets/review-covers/transparent-109/IMG_6974.webp",
     "fullSrc": "assets/review-full/IMG_6974.mp4",
     "duration": "0:51",
     "name": "Екатерина",
     "topic": "Когда на сессии понимают с полуслова"
   },
   "assets/video-clean/IMG_6978.mp4": {
-    "poster": "assets/review-covers/transparent-107/IMG_6978.webp",
+    "poster": "assets/review-covers/transparent-109/IMG_6978.webp",
     "fullSrc": "assets/review-full/IMG_6978.mp4",
     "duration": "0:26",
     "name": "Олеся",
