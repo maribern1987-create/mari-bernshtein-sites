@@ -14,7 +14,7 @@ window.REVIEW_COVERS = {
     "topic": "Помощь ребёнку и поддержка для всей семьи"
   },
   "assets/video-clean/IMG_6973.mp4": {
-    "poster": "assets/review-covers/video-room-98/IMG_6973.webp",
+    "poster": "assets/review-covers/video-room-98/IMG_6973-103.webp",
     "fullSrc": "assets/review-full/IMG_6973.mp4",
     "duration": "2:26",
     "name": "Саша",
