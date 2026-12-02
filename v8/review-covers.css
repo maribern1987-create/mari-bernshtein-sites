@@ -28,8 +28,11 @@
   aspect-ratio: 2 / 3;
   border-radius: 12px;
   overflow: hidden;
-  background: #392e35;
+  background: transparent;
   box-shadow: none;
+}
+#HM07_VIDEO .round-review:not(.is-playing) .round-review-frame video {
+  opacity: 0;
 }
 #HM07_VIDEO .round-review-frame video {
   object-fit: contain !important;
