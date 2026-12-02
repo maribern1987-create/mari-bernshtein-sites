@@ -1,13 +1,13 @@
 window.REVIEW_COVERS = {
   "assets/video-clean/IMG_6970.mp4": {
-    "poster": "assets/review-covers/video-room-98/IMG_6970.webp",
+    "poster": "assets/review-covers/video-room-98/IMG_6970-soft.webp",
     "fullSrc": "assets/review-full/IMG_6970.mp4",
     "duration": "1:27",
     "name": "Юля",
     "topic": "О принятии себя и своих желаниях"
   },
   "assets/video-clean/IMG_6972.mp4": {
-    "poster": "assets/review-covers/video-room-98/IMG_6972.webp",
+    "poster": "assets/review-covers/video-room-98/IMG_6972-soft.webp",
     "fullSrc": "assets/review-full/IMG_6972.mp4",
     "duration": "0:24",
     "name": "Ирина",
