@@ -13,7 +13,6 @@
 }
 @container (min-width: 760px) { #HM07_VIDEO .review-video-grid { --columns: 5; } }
 @container (min-width: 940px) { #HM07_VIDEO .review-video-grid { --columns: 6; } }
-@container (min-width: 1180px) { #HM07_VIDEO .review-video-grid { --columns: 7; } }
 #HM07_VIDEO .review-video-grid > .round-review {
   width: 100%;
   max-width: none;
