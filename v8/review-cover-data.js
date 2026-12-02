@@ -20,19 +20,19 @@ window.REVIEW_COVERS = {
     "name": "Саша",
     "topic": "О любимой работе и переменах в личных отношениях"
   },
-  "assets/video-clean/unique-20261105.mp4": {
-    "poster": "assets/review-covers/rose-gloss/unique-20261105.webp",
-    "fullSrc": "assets/review-full/unique-20261105.mp4",
-    "duration": "3:18",
-    "name": "Александра",
-    "topic": "О том, как отпустить контроль и довериться себе"
-  },
   "assets/video-clean/IMG_6977.mp4": {
     "poster": "assets/review-covers/rose-gloss/IMG_6977.webp",
     "fullSrc": "assets/review-full/IMG_6977.mp4",
     "duration": "1:11",
     "name": "Карина",
     "topic": "Как выражать чувства и находить силы на творчество"
+  },
+  "assets/video-clean/unique-20261105.mp4": {
+    "poster": "assets/review-covers/rose-gloss/unique-20261105.webp",
+    "fullSrc": "assets/review-full/unique-20261105.mp4",
+    "duration": "3:18",
+    "name": "Саша",
+    "topic": "О том, как отпустить контроль и довериться себе"
   },
   "assets/video-clean/rita.mp4": {
     "poster": "assets/review-covers/rose-gloss/rita.webp",
