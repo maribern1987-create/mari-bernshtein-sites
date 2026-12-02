@@ -7,13 +7,13 @@
   --film-gap: clamp(12px, 1.3vw, 20px);
 }
 #HM07_VIDEO .review-video-grid {
-  --columns: 3;
+  --columns: 4;
   grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--film-gap)) / var(--columns));
   gap: var(--film-gap) !important;
 }
-@container (min-width: 760px) { #HM07_VIDEO .review-video-grid { --columns: 4; } }
-@container (min-width: 940px) { #HM07_VIDEO .review-video-grid { --columns: 5; } }
-@container (min-width: 1180px) { #HM07_VIDEO .review-video-grid { --columns: 6; } }
+@container (min-width: 760px) { #HM07_VIDEO .review-video-grid { --columns: 5; } }
+@container (min-width: 940px) { #HM07_VIDEO .review-video-grid { --columns: 6; } }
+@container (min-width: 1180px) { #HM07_VIDEO .review-video-grid { --columns: 7; } }
 #HM07_VIDEO .review-video-grid > .round-review {
   width: 100%;
   max-width: none;
@@ -84,7 +84,8 @@
 #HM07_VIDEO .review-duration { font: 600 13px/1 Manrope,Arial,sans-serif; font-variant-numeric: tabular-nums; }
 #HM07_VIDEO .review-byline { padding-top: 2px; }
 #HM07_VIDEO .clip-error { z-index: 2; }
-#HM07_VIDEO .media-rail .rail-arrow { top: clamp(75px, 10.5vw, 156px); }
+/* The name button occupies 46px beneath the portrait, including its top padding. */
+#HM07_VIDEO .media-rail .rail-arrow { top: calc(50% - 23px); }
 @media (max-width: 700px) {
   #HM07_VIDEO .review-video-grid { grid-auto-columns: min(38vw, 165px); }
   #HM07_VIDEO .media-rail .rail-arrow { display: none; }
