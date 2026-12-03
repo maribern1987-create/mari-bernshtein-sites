@@ -1,0 +1,178 @@
+/* The contact flows share the page's paper, headings and copper controls. */
+#flow-dialog.feedback-dialog {
+  --form-pad: clamp(20px, 4vw, 36px);
+  --form-ink: #3c3039;
+  --form-muted: #685752;
+  --form-line: #bca391;
+  --form-focus: #7d4255;
+  width: min(568px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid #d6bdad;
+  border-radius: 16px;
+  color: var(--form-ink);
+  background: #fff5ec url("assets/reference-paper-body.webp") center / cover;
+  box-shadow: 0 16px 70px #462c3d40;
+  font: 400 16px/1.5 Manrope, Arial, sans-serif;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+#flow-dialog.feedback-dialog::backdrop { background: rgb(47 32 41 / 47%); }
+#flow-dialog.feedback-dialog .dialog-header {
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(19px, 3vw, 28px) var(--form-pad) 19px;
+  border-bottom: 1px solid #ddc9bb;
+  background: linear-gradient(90deg, #fcf1e5 12%, #fcf1e5d9 48%, #fcf1e52b),
+    #fcf1e5 url("assets/reference-watercolor-wash.webp") right 42% / cover no-repeat;
+  background-blend-mode: normal, multiply;
+}
+#flow-dialog.feedback-dialog .dialog-header h2 {
+  align-self: center;
+  margin: 0;
+  font: 600 clamp(29px, 3.2vw, 39px)/1.07 "Cormorant Garamond Headings", "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.025em;
+  color: var(--form-ink);
+  text-wrap: balance;
+}
+#flow-dialog.feedback-dialog .dialog-header [data-close] {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 1px solid #be9280;
+  border-radius: 50%;
+  background: #fff7eedb;
+  color: #684536;
+  font: 400 27px/1 Manrope, Arial, sans-serif;
+}
+#flow-dialog.feedback-dialog .dialog-body { padding: 21px var(--form-pad) 26px; }
+#flow-dialog.feedback-dialog .dialog-body > :first-child { margin-top: 0; }
+#flow-dialog.feedback-dialog .dialog-body > :last-child { margin-bottom: 0; }
+#flow-dialog.feedback-dialog :is(.field, .choice) { margin: 0 0 17px; min-width: 0; }
+#flow-dialog.feedback-dialog .field { gap: 6px; }
+#flow-dialog.feedback-dialog :is(.field label, legend) {
+  margin: 0;
+  padding: 0;
+  color: var(--form-ink);
+  font: 600 16px/1.4 Manrope, Arial, sans-serif;
+}
+#flow-dialog.feedback-dialog .field :is(input, textarea) {
+  border: 1px solid var(--form-line);
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: #fffbf5;
+  color: var(--form-ink);
+  font: inherit;
+}
+#flow-dialog.feedback-dialog .field textarea { min-height: 92px; }
+#flow-dialog.feedback-dialog .field ::placeholder { color: #796a63; opacity: 1; }
+#flow-dialog.feedback-dialog :is(.help, .small, .booking-next, .booking-demo, .badge) {
+  color: var(--form-muted);
+  font: 400 14px/1.48 Manrope, Arial, sans-serif;
+}
+#flow-dialog.feedback-dialog :is(.booking-demo, .badge) {
+  padding: 0; border: 0; background: transparent; margin: 0 0 16px;
+}
+#flow-dialog.feedback-dialog .book-choice .help { margin: 4px 0 0; }
+#flow-dialog.feedback-dialog .radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+#flow-dialog.feedback-dialog .radios label {
+  flex: 0 1 auto;
+  display: inline-flex;
+  gap: 7px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid var(--form-line);
+  border-radius: 8px;
+  background: #fff8f0;
+  color: var(--form-ink);
+  font: 500 14px/1.25 Manrope, Arial, sans-serif;
+}
+#flow-dialog.feedback-dialog .radios label:has(:checked) {
+  background: #f1dace;
+  border-color: #9c624e;
+}
+#flow-dialog.feedback-dialog :is(.radios, .check) input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #874d3d;
+}
+#flow-dialog.feedback-dialog .form-controls { margin: 18px 0 0; align-items: center; gap: 8px; }
+body.concept-mari #flow-dialog.feedback-dialog button.primary {
+  color: #30232a;
+  -webkit-text-fill-color: currentColor;
+  background-color: #ce8973;
+  border-color: #ba775f;
+}
+body.concept-mari #flow-dialog.feedback-dialog button.primary:hover {
+  background-color: #d79982;
+}
+#flow-dialog.feedback-dialog :is(button.quiet, a.quiet) {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #b9765d;
+  border-radius: 8px;
+  background: #fff5ea;
+  color: #593e40;
+}
+#flow-dialog.feedback-dialog :is(.textlink, a:not(.button)) {
+  color: #73483e;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+#flow-dialog.feedback-dialog .booking-privacy { margin-top: 3px; }
+#flow-dialog.feedback-dialog .progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: #815143;
+  font: 600 14px/1.4 Manrope, Arial, sans-serif;
+}
+#flow-dialog.feedback-dialog .progress::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddc8b9;
+}
+#flow-dialog.feedback-dialog :is(.notice, .review-data, .form-price, .sheet-question) {
+  padding: 12px 15px;
+  margin: 0 0 16px;
+  border: 1px solid #ddd0bc;
+  border-radius: 10px;
+  background: #f2ecdf;
+  color: var(--form-ink);
+  font-size: 15px;
+}
+#flow-dialog.feedback-dialog .notice + .help { margin: -5px 0 17px; }
+#flow-dialog.feedback-dialog .check { align-items: baseline; color: var(--form-muted); }
+#flow-dialog.feedback-dialog :is(.field, .choice, .check) { scroll-margin-block: 110px 18px; }
+#flow-dialog.feedback-dialog .err { color: #963d36; font-size: 14px; }
+#flow-dialog.feedback-dialog .field [aria-invalid="true"] { border-color: #963d36 !important; }
+#flow-dialog.feedback-dialog :focus-visible,
+#flow-dialog.feedback-dialog .field :is(input, textarea):focus {
+  outline: 2px solid var(--form-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff5e9;
+}
+#flow-dialog.feedback-dialog .radios label:has(:focus-visible) {
+  outline: 2px solid var(--form-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  #flow-dialog.feedback-dialog { --form-pad: 18px; width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  #flow-dialog.feedback-dialog .dialog-header { padding-block: 15px; }
+  #flow-dialog.feedback-dialog .dialog-body { padding-block: 17px 20px; }
+}
+@media (max-height: 520px) {
+  #flow-dialog.feedback-dialog .dialog-header { position: static; }
+}
