@@ -595,7 +595,7 @@ function pageBody(id){if(id==='HTTP404')return errorSection('Страница н
  else if(id==='SITEMAP')b=siteMap();
  else if(id==='L05')b=`<p class="lead">Здесь можно проверить, кто оказывает услуги и куда обратиться по вопросам договора или оплаты.</p><dl class="requisites"><dt>Имя и правовой статус</dt><dd>Сведения пока не опубликованы.</dd><dt>Реквизиты</dt><dd>Будут опубликованы после проверки актуальных данных.</dd><dt>Связь по вопросам услуг</dt><dd>${external('TG_PERSONAL','Telegram для связи')}</dd></dl>`;
  else if(id==='L04')b=`<p class="lead">Договор-оферта: общие условия и отдельные условия выбранной услуги или продукта.</p><p>Сейчас готовим условия индивидуальной работы. Разделы о курсах и материалах появятся вместе с готовыми предложениями.</p><p class="prototype-note">Договор-оферта пока не опубликован.</p>${pageLink('A04','Условия индивидуальной работы →')}`;
- else if(id==='L06')b='<p>На этом сайте не подключены рекламные инструменты и аналитика.</p>';
+ else if(id==='L06')b='<p>Я не использую на сайте рекламные трекеры и системы аналитики.</p>';
  else if(/^L\d/.test(id))b=`<div class="notice">Документ пока не опубликован.</div>${pageLink('A04','Условия работы →')}`;
  else b=topic(id);
  return breadcrumbs(id)+`<article class="subpage"><div class="backline">${pageLink('H01','← На главную')}</div><h1${id==='H21'?' id="AB01" data-flow-block="AB01"':''}>${esc(name)}</h1>${b}</article>`;}
@@ -692,7 +692,7 @@ function changeContactMethod(method){capture();form.values.method=method;form.va
 function rememberOperation(f){if(f?.op)unresolvedForms.set(f.kind,JSON.parse(JSON.stringify(f)));}
 function resumeOperation(kind){const saved=unresolvedForms.get(kind);if(!saved)return false;const op=ops.get(saved.op);if(!op){unresolvedForms.delete(kind);return false;}form=JSON.parse(JSON.stringify(saved));form.mode=op.status==='received'?(form.kind==='LEAD'?'delivered':'received'):op.status;if(!['pending','uncertain'].includes(form.mode))unresolvedForms.delete(kind);log('Возврат к той же учебной операции №'+form.op);renderForm();return true;}
 function startForm(kind,initialQuery='',fromInline=false){state.lastFocus=document.activeElement;if(resumeOperation(kind))return;if(['BOOK','DISCUSS'].includes(kind)&&!state.bookOpen){notice('Новая запись приостановлена','Сейчас я не принимаю новые записи. Вы можете познакомиться с моим подходом и материалами сайта.',kind);return;}state.lastFocus=document.activeElement;
- if(kind==='MODIFY'){form=null;openDialog('Перенести или отменить встречу',`<p>Если планы изменились, сообщите мне о дате и времени вашей встречи.</p>${conditions(false)}<p>В личном сообщении укажите дату и время встречи. Отправка сообщения сама по себе не согласовывает новое время.</p>${external('TG_PERSONAL','Связаться по поводу встречи')}<p class="small">Клик не отправит сообщение за вас.</p>`,undefined,kind);return;}
+ if(kind==='MODIFY'){form=null;openDialog('Перенести или отменить встречу',`<p>Если планы изменились, сообщите мне о дате и времени вашей встречи.</p>${conditions(false)}<p>В личном сообщении укажите дату и время встречи. Отправка сообщения сама по себе не согласовывает новое время.</p>${external('TG_PERSONAL','Связаться по поводу встречи')}`,undefined,kind);return;}
  form={kind,fromInline,step:1,mode:'edit',values:{method:kind==='LEAD'?'email':'',contact:'',query:initialQuery,name:'',ack:false,methods:[],contacts:{telegram:'',vk:'',whatsapp:'',max:'',email:''}},errors:{},resource:kind==='LEAD'?{...resources[state.resource]}:null,op:null,optionalOpen:!!initialQuery};log('Открыта '+kind+(form.resource?' · '+form.resource.id+' v'+form.resource.version:''));renderForm(kind==='BOOK'?'f-name':undefined);}
 function field(k,label,type='text',help=''){const val=esc(form.values[k]||''),err=form.errors[k];return`<div class="field"><label for="f-${k}">${esc(label)}</label>${type==='textarea'?`<textarea id="f-${k}" name="${k}" required${err?' class="invalid" aria-invalid="true"':''}${err||help?` aria-describedby="${help?'help-'+k:''}${err?(help?' ':'')+'err-'+k:''}"`:''}>${val}</textarea>`:`<input id="f-${k}" name="${k}"${k==='name'||k==='contact'?' required':''} type="${type}" autocomplete="${k==='name'?'given-name':type==='email'?'email':type==='tel'?'tel':'off'}" value="${val}"${type==='email'?' placeholder="name@example.com"':form.values.method==='telegram'?' placeholder="@example_user"':''}${err?' class="invalid" aria-invalid="true"':''}${err||help?` aria-describedby="${help?'help-'+k:''}${err?(help?' ':'')+'err-'+k:''}"`:''}>`}${help?`<span class="help" id="help-${k}">${help}</span>`:''}${err?`<span class="err" id="err-${k}" role="alert">${esc(err)}</span>`:''}</div>`;}
 function contact(){const m=form.values.method;return`<fieldset class="choice"${form.errors.method?' aria-describedby="err-method" aria-invalid="true"':''}><legend>Как с вами связаться? *</legend><div class="radios">${[['email','Email'],['telegram','Telegram'],['max','MAX'],['phone','Телефон']].map(([v,n])=>`<label><input type="radio" name="contact-method" id="f-method-${v}" value="${v}"${m===v?' checked':''}>${n}</label>`).join('')}</div>${form.errors.method?`<p id="err-method" class="err" role="alert">${esc(form.errors.method)}</p>`:''}</fieldset>${m?field('contact',m==='email'?'Email *':m==='telegram'?'Имя пользователя Telegram *':m==='max'?'Ваш контакт в MAX *':'Телефон с кодом страны *',m==='email'?'email':m==='phone'?'tel':'text',m==='max'?'Номер телефона или ссылка на ваш профиль.':''):''}`;}
@@ -703,14 +703,22 @@ function operationPayload(f){if(f.kind==='BOOK')return bookingPayload(f.values);
 function documents(){return `<div class="small"><button class="textlink" id="doc-a04" data-doc="A04">Условия работы</button> · <button class="textlink" id="doc-l01" data-doc="L01">Как используются данные</button></div>`;}
 function directContact(){return external('TG_PERSONAL','Написать Мари в Telegram');}
 function review(){return`<div class="review-data"><div><strong>${({email:"Email",telegram:"Telegram",max:"MAX",phone:"Телефон"})[form.values.method]}:</strong> ${esc(form.values.contact)}</div>${form.kind==='BOOK'?'<div>Вы хотите записаться на сессию.</div>':`<div><strong>${form.kind==='DISCUSS'?'Запрос на обсуждение':'Вопрос'}:</strong> ${esc(form.values.query)}</div>`}${form.values.name?`<div><strong>Как к вам обращаться:</strong> ${esc(form.values.name)}</div>`:''}</div>`;}
-function submitBtn(){return`<button class="primary" data-send>${form.kind==='BOOK'?D.ui.BOOK_SUBMIT:form.kind==='DISCUSS'?D.ui.DISCUSS_SUBMIT:form.kind==='QUESTION'?D.ui.QUESTION_SUBMIT:D.ui.QUESTION_SUBMIT}</button>`;}
+function submitBtn(){return '<button class="primary" data-send>Подготовить сообщение</button>';}
+function messageDraft(f){
+ const v=f.values;
+ const contactNames={email:'Email',telegram:'Telegram',max:'MAX',phone:'Телефон'};
+ const contacts=f.kind==='BOOK'
+  ?D.booking_channels.filter(c=>v.methods.includes(c.id)).map(c=>c.label+': '+v.contacts[c.id])
+  :[contactNames[v.method]+': '+v.contact];
+ const message=f.kind==='BOOK'?'Хочу записаться на сессию.':v.query.trim();
+ return [message,v.name.trim(),...contacts].filter(Boolean).join('\n');
+}
 function renderForm(focusId){if(!form)return;const f=form;let b='';
  if(f.mode==='doc'){openDialog(f.doc==='A04'?'Условия работы':'Как используются данные',`<div class="notice">Ваши ответы и контакт сохранятся, пока вы читаете условия.</div>${f.doc==='A04'?conditions(false):'<p>Введённые в форму имя, текст и контакты остаются в этой вкладке. При закрытии формы они стираются.</p>'}<div class="form-controls"><button class="primary" data-doc-return>Вернуться к форме</button></div>`);return;}
  if(f.mode==='confirmClose'){openDialog('Закрыть форму с несохранённым текстом?','<p>Вы уже начали заполнять форму. Можно вернуться к ней или закрыть её и удалить написанное.</p><div class="form-controls"><button class="primary" data-keep>Продолжить заполнение</button><button class="quiet" data-discard>Удалить черновик и закрыть</button></div>');return;}
  if(f.kind==='LEAD'){openDialog('Полезный материал','<p>Материал готовится к публикации.</p><button class="quiet" data-close>Закрыть</button>');return;}
- if(f.mode==='unavailable'){
-  const title=f.kind==='QUESTION'?'Вопрос не отправлен':f.kind==='BOOK'?'Заявка не отправлена':'Запрос не отправлен';
-  openDialog(title,`<p>Сейчас связаться со мной можно в Telegram. Если хотите изменить текст, он сохранился в открытой форме.</p><div class="form-controls">${directContact()}<button class="quiet" data-edit>Вернуться к форме</button></div>`);return;
+ if(f.mode==='draft'){
+  openDialog('Сообщение для Мари',`<div class="field"><label for="message-draft">Скопируйте текст и отправьте его мне в Telegram.</label><textarea id="message-draft" readonly>${esc(messageDraft(f))}</textarea></div><div class="form-controls">${directContact()}<button class="quiet" data-edit>Изменить текст</button></div>`);return;
  }
  const book=f.kind==='BOOK',question=f.kind==='QUESTION',discuss=f.kind==='DISCUSS';
 
@@ -722,12 +730,12 @@ function renderForm(focusId){if(!form)return;const f=form;let b='';
  if(question&&f.step===1)b+=`<p class="notice">${esc(D.ui.QUESTION_BEFORE_CONTACT_TEXT_ONLY)}</p><p class="help">Ответ придёт по выбранному вами контакту. Личную историю я не публикую без отдельного разрешения.</p>`;
  if(book){
   b+=field('name',D.ui.BOOK_NAME_LABEL)+bookingContacts();
-  b+=`<p class="booking-next">Отправка через сайт пока недоступна. ${directContact()}</p><div class="form-controls">${submitBtn()}</div><button class="textlink booking-privacy" id="doc-l01" data-doc="L01">Как используются данные</button>`;
+  b+=`<p class="booking-next">${directContact()}</p><div class="form-controls">${submitBtn()}</div><button class="textlink booking-privacy" id="doc-l01" data-doc="L01">Как используются данные</button>`;
  }else if(discuss||question){
   if(f.step===1)b+=field('query',discuss?D.ui.DISCUSS_QUERY_LABEL:D.ui.QUESTION_QUERY_LABEL,'textarea',discuss?'':'Напишите, о чём хотелось бы спросить.')+field('name','Как к вам обращаться?');
   if(f.step===2)b+=contact();
   if(f.step===3)b+=review()+documents();
-  if(f.step===1||f.step===3)b+=`<p class="booking-next">Отправка через сайт пока недоступна. ${directContact()}</p>`;
+  if(f.step===1||f.step===3)b+=`<p class="booking-next">${directContact()}</p>`;
   b+='<div class="form-controls">';if(f.step>1)b+='<button class="quiet" data-step-back>Назад</button>';
   b+=f.step<3?'<button class="primary" data-next>Далее</button>':submitBtn();b+='</div>';
  }
@@ -745,11 +753,11 @@ function validate(part='all'){capture();if(form.kind==='BOOK'){const v=form.valu
  if((part==='question'||part==='all')&&['QUESTION','DISCUSS'].includes(f.kind)&&!v.name.trim())e.name=D.ui.ERR_BOOK_NAME;
 
  f.errors=e;if(Object.keys(e).length){renderForm(e.query?'f-query':e.name?'f-name':e.method?'f-method-email':e.contact?'f-contact':e.ack?'f-ack':undefined);log('Показана валидация '+f.kind);return false;}return true;}
-function send(){if(!form||form.mode!=='edit'||!validate())return;form.mode='unavailable';renderForm();}
+function send(){if(!form||form.mode!=='edit'||!validate())return;form.mode='draft';renderForm();}
 function requestClose(force=false){if(form)capture();if(!force&&form&&form.mode==='confirmClose'){form.mode='edit';renderForm();return;}if(!force&&form&&form.mode==='doc'){form.mode='edit';renderForm(form.returnFocus);return;}
  if(!force&&form&&form.mode==='edit'&&(form.values.query||form.values.contact||form.values.name||(form.kind==='BOOK'&&Object.values(form.values.contacts).some(v=>v.trim())))){form.mode='confirmClose';renderForm();return;}const recoverable=!!(form?.op&&['pending','uncertain'].includes(form.mode));if(recoverable)rememberOperation(form);form=null;dialog.close();(state.lastFocus?.isConnected?state.lastFocus:$('#main'))?.focus({preventScroll:true});log(recoverable?'Окно закрыто; статус той же отправки доступен до обновления страницы':'Окно закрыто; локальный черновик очищен');}
 function showExternal(id,booking){if(booking&&!state.bookOpen){notice('Новая запись приостановлена','Приём новых запросов сейчас закрыт. Для уже согласованной встречи доступно отдельное изменение.','CONTACT');return;}
- state.lastFocus=document.activeElement;form=null;const channel=id==='TG_CHANNEL'?'Публикации в Telegram':id==='TG_PERSONAL'?'Связаться по поводу консультации':'Страница ВК';openDialog(channel,`${booking?price():''}<p>${id==='TG_CHANNEL'?'Канал с публикациями Мари.':id==='VK_PROFILE'?'Откроется моя страница ВКонтакте.':'Откроется Telegram для согласования консультации. Клик сам по себе не отправляет сообщение и не подтверждает встречу.'}</p><p><a class="button quiet" href="${socials[id]}" target="_blank" rel="noopener">Открыть ${esc(socials[id])}</a></p>`,undefined,id==='TG_CHANNEL'?'NOTICE':'CONTACT');}
+ state.lastFocus=document.activeElement;form=null;const channel=id==='TG_CHANNEL'?'Публикации в Telegram':id==='TG_PERSONAL'?'Связаться по поводу консультации':'Страница ВК';openDialog(channel,`${booking?price():''}<p>${id==='TG_CHANNEL'?'Канал с публикациями Мари.':id==='VK_PROFILE'?'Откроется моя страница ВКонтакте.':'Откроется Telegram для согласования консультации.'}</p><p><a class="button quiet" href="${socials[id]}" target="_blank" rel="noopener">Открыть ${esc(socials[id])}</a></p>`,undefined,id==='TG_CHANNEL'?'NOTICE':'CONTACT');}
 document.addEventListener('input',e=>{if(form&&e.target.id?.startsWith('f-'))capture();});
 document.addEventListener('change',e=>{
  const t=e.target;
