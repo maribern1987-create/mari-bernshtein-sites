@@ -1,0 +1,195 @@
+/* 8/2 · Медная нить */
+#app {--copper:#934627;--ink:#392434;--pine:#193d37;--stock:#faf5eb;--display:"Cormorant Garamond Headings","Cormorant Garamond",Georgia,serif;--breath:clamp(60px,7vw,116px)}
+#app .page-thread {position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#803b28,#d5904d,#a54320);transform-origin:0 50%;pointer-events:none}
+#app #main .silk {position:absolute;pointer-events:none;display:block;z-index:1}
+#app .mari-hero {position:relative;isolation:isolate}
+#app .silk-hero {width:64%;height:39%;right:0;bottom:-4%;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 98%,transparent)}
+#app #HM01 .hero-story {position:relative;z-index:2}
+body #app #main #HM01 .hero-story h1 {font:600 clamp(62px,6.65vw,112px)/.86 var(--display)!important;letter-spacing:-.055em!important;margin:20px 0 28px!important;color:var(--ink)!important;text-wrap:initial}
+#app #HM01 h1 em {font-style:italic;color:var(--copper);font-weight:500;letter-spacing:-.045em;margin-left:.68em}
+#app #HM01 .hero-kind {display:flex;align-items:center;gap:14px;font:600 clamp(11px,.88vw,14px)/1.45 Manrope,sans-serif;letter-spacing:.17em}
+#app #HM01 .hero-kind::before {content:"";width:48px;height:1px;background:currentColor}
+#app #HM01 .hero-story p {max-width:31em;font:400 clamp(16px,1.22vw,20px)/1.54 Manrope,sans-serif;margin:0 0 16px}
+#app #HM01 .hero-meta {font-size:clamp(14px,1.06vw,18px)}
+#app #HM01 .hero-story .actions {margin-top:22px}
+#app #HM01 .hero-facts {margin-top:14px;font-size:14px}
+#app #main :is(a,button).primary,#app .site-header .header-book {border-radius:100px!important;padding:14px 26px!important;letter-spacing:.005em;transition:box-shadow .3s,transform .3s,background-color .3s}
+#app #main :is(a,button).primary:hover {box-shadow:0 9px 22px #53281729;transform:translateY(-2px)}
+#app #main #HM01 .actions .primary::after {content:"↗";font:22px/1 Arial;margin-left:20px}
+#app #main .button.quiet {border-radius:60px!important;padding:11px 22px!important}
+#app #main #HM01 .principles {margin:0 auto;padding-block:38px;border-bottom:1px solid #774c342e}
+#app #main #HM01 .principles strong {font:600 clamp(24px,2.1vw,36px)/1.1 var(--display)}
+#app #main :is(#HM02,#HM03,#HM07_VIDEO,#HM_SESSION,#HM10,#HM07_TEXT) {padding-block:var(--breath)!important}
+body.concept-mari #app #main :is(#HM02,#HM03,#HM04,#HM07_VIDEO,#HM08,#HM11,#HM_SESSION,#HM05,#HM_CREDENTIALS,#HM06,#HM07_TEXT,#HM10) h2 {font:600 clamp(42px,4.35vw,76px)/1.02 var(--display)!important;letter-spacing:-.042em!important;text-wrap:balance;margin:0 0 clamp(28px,3vw,54px)!important}
+#app #main #HM02 .home-topic-grid {gap:clamp(12px,1.4vw,25px)!important}
+body #app #main #HM02 .home-topic-grid>.topic-card:nth-child(n) {border-radius:3px!important;box-shadow:0 12px 30px -20px #593e3550!important}
+#app #main #HM02 .topic-card .topic-scene {transition:scale 1s cubic-bezier(.16,.76,.35,1)!important;transform-origin:78% 52%}
+#app #main #HM02 .topic-card:is(:hover,:focus-visible) .topic-scene {scale:1.09}
+#app #main #HM02 .actions {justify-content:center;margin-top:32px}
+#app #main #HM03 {background:#f9f4eae6!important}
+#app #main #HM03 .intro-copy {max-width:640px;margin:auto}
+#app #main #HM03 .intro-copy p {font:400 clamp(17px,1.38vw,22px)/1.62 Manrope,sans-serif}
+#app #main #HM03 .intro-media {box-shadow:16px 18px 0 #e7d4be;transform:rotate(-1.6deg);transition:transform .65s}
+#app #main #HM03 .intro-media:is(:hover,:focus-within) {transform:rotate(0)}
+#app #main #HM03 .intro-autograph {max-width:520px;margin:20px 0}
+#app #main #HM04 {background:radial-gradient(ellipse at 24% 60%,#31554b,#142f2b 61%,#102b28)!important;color:var(--stock)!important;padding:var(--breath) 5vw!important;overflow:hidden}
+#app #main #HM04>.inside {max-width:1320px;margin:auto;padding:0}
+body #app #main #HM04 h2 {color:var(--stock)!important;text-align:left!important;max-width:13em!important;margin-bottom:32px!important}
+#app #main #HM04 .therapy-steps {display:grid;grid-template-columns:1fr 1.12fr;gap:6%;margin:0;align-items:center}
+#app #main .sculpture {position:relative;aspect-ratio:1;min-width:0}
+#app #main .silk-knot {inset:-9%;width:118%;height:118%;filter:drop-shadow(0 15px 16px #08181599)}
+#app #main .phase {position:absolute;left:0;bottom:0;color:#e4b782;font:500 14px Manrope;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+#app #main #HM04 .therapy-steps ol {display:block;margin:0;padding:0}
+#app #main #HM04 .therapy-steps li {display:grid;grid-template-columns:46px 1fr;gap:8px 14px;align-items:start;text-align:left;padding:22px 0;border-top:1px solid #fff4d73b;position:relative}
+#app #main #HM04 .therapy-steps li::before {content:"";position:absolute;top:-1px;height:1px;width:100%;background:#ffca91;transform:scaleX(0);transform-origin:left;transition:transform .65s}
+#app #main #HM04 .therapy-steps .chosen::before {transform:scaleX(1)}
+#app #main #HM04 .step-curve {display:none}
+#app #main #HM04 .step-number {grid-area:1/1;display:grid;place-items:center;background:none;border:1px solid #ecc59b88;color:#f5d2ac;width:36px;height:36px;margin:0;font:500 15px Manrope;transition:background .4s}
+#app #main #HM04 .chosen .step-number {background:#efbf8d;color:var(--pine)}
+#app #main #HM04 .therapy-steps h3,#app #main #HM04 .therapy-steps p {grid-column:2;max-width:none;width:auto;margin:0;padding:0;text-align:left;color:#fff4e8!important}
+#app #main #HM04 .therapy-steps h3 button {display:block;width:100%;text-align:left;background:none;border:none;padding:0;margin:0;color:inherit;font:600 clamp(25px,2.25vw,38px)/1.1 var(--display);cursor:pointer}
+#app #main #HM04 .therapy-steps .chosen button {color:#ffd39e}
+#app #main #HM04 .therapy-steps p {font:400 16px/1.55 Manrope,sans-serif;color:#e3e7dd!important}
+#app #main #HM07_VIDEO .round-review-frame {border-radius:100px 100px 8px 8px;overflow:hidden}
+#app #main #HM07_VIDEO .round-review-frame:has(video[controls]),#app #main #HM07_VIDEO .is-playing .round-review-frame {border-radius:6px}
+#app #main #HM07_VIDEO .review-byline {padding-top:16px}
+#app #main #HM07_VIDEO .clip-name {font:600 clamp(21px,1.7vw,30px)/1.2 var(--display)}
+#app #main #HM07_VIDEO .clip-topic {margin-top:8px}
+#app #main #HM08 {padding-block:var(--breath);background:#faf6edef!important}
+#app #main #HM08 h2 {font-size:clamp(38px,3.55vw,60px)!important}
+#app #main #HM08 details {border:none;border-top:1px solid #52302442;border-radius:0;background:none;margin:0}
+#app #main #HM08 summary {padding-block:20px;font-size:clamp(20px,1.7vw,27px);line-height:1.18}
+#app #main #HM08 details[open] {background:#f1e7db}
+#app #main #HM08 .support-reasons p {font:400 clamp(16px,1.16vw,19px)/1.56 Manrope,sans-serif;margin-bottom:16px}
+#app #main #HM11 {padding-block:var(--breath)!important}
+#app #main #HM11 .question-copy p {max-width:35em;line-height:1.65}
+#app #main #HM11 .note-scene img {transition:transform .8s cubic-bezier(.17,.72,.24,1)}
+#app #main #HM11 .note-scene:hover img {transform:rotate(3deg) translateY(-8px)}
+#app #main #HM_SESSION {background:#f8f2e8!important}
+#app #main #HM_SESSION h2 {margin-bottom:10px!important}
+#app #main #HM05 .therapy-methods {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#app #main #HM05 .method-choice {display:flex;flex-direction:column;align-items:start;gap:26px;border:0;border-top:1px solid #975c47;border-radius:0;padding:28px 20px;position:relative;min-height:196px;background:#fff9f18f;transition:background .4s,transform .4s}
+#app #main #HM05 .method-choice:hover {background:#fffaf0;transform:translateY(-5px)}
+#app #main #HM05 .therapy-icon {width:44px;height:44px;color:var(--copper)}
+#app #main #HM05 .method-label {font:600 clamp(25px,2.25vw,36px)/1.06 var(--display)}
+#app #main #HM05 .method-arrow {position:absolute;top:24px;right:24px;font-size:30px}
+#app #main #HM_CREDENTIALS {padding-bottom:calc(var(--breath)*.72)!important}
+#app #main #HM_CREDENTIALS .cs-card img {filter:drop-shadow(0 8px 8px #432c2022)}
+body.concept-mari #app #main #HM_CREDENTIALS + #HM06 {margin:0!important;position:relative;overflow:hidden;background:linear-gradient(121deg,#18352e,#25493f 72%,#142e2b)!important}
+#app #main #HM06 .inside {position:relative;z-index:2}
+#app #main #HM06 .silk-price {width:54%;height:220px;right:-3%;top:-10px;mask-image:linear-gradient(90deg,transparent,#000 48%)}
+body.concept-mari #app #main #HM06 .inside h2 {margin-bottom:12px!important}
+#app #main #HM06 .rates {margin-top:30px}
+#app #main #HM06 .rates tbody tr:hover {background:#fff7e810}
+#app #main #HM06 .rates td {padding-block:22px}
+#app #main #HM07_TEXT .review-excerpt {border:1px solid #8e513b30;box-shadow:0 10px 24px #602a1914}
+#app #main #HM10 {border-top:1px solid #70493633}
+#app #main #HM10 .article-preview h3 {font-size:clamp(28px,2.6vw,46px);line-height:1.1}
+#app:has(.home-scene) .footer {background:#e8dbcc!important;padding-block:60px!important}
+#app #main :focus-visible {outline:3px solid #af592b;outline-offset:4px}
+#app #main :is(#HM04,#HM06) :focus-visible {outline-color:#ffcd94}
+@media(min-width:901px){
+#app #main #HM01 .hero-story {padding-block:30px}
+#app #main #HM01 .hero-story p {max-width:28em}
+#app .site-header #menu-toggle {border-radius:100px!important}
+#app #main #HM03 .home-introduction {gap:7vw}
+}
+@media(max-width:1100px){
+body #app #main #HM01 .hero-story h1 {font-size:6.25vw!important;margin:14px 0 18px!important}
+#app #main #HM01 .hero-story p {font-size:15px;line-height:1.4;margin-bottom:10px}
+#app #main #HM01 .hero-facts {gap:0 10px;font-size:12px}
+#app #main #HM01 .hero-story .actions {margin-top:14px}
+#app #main #HM04 .therapy-steps {grid-template-columns: .82fr 1.15fr;gap:4%}
+}
+@media(max-width:900px){
+#app .site-header .header-book {padding:8px 11px!important}
+#app #main #HM01 .hero-story .primary {padding:12px 16px!important}
+#app #main #HM01 .actions .primary::after {margin-left:8px;font-size:18px}
+#app #main #HM01 .silk-hero {width:55%;height:27%}
+#app #main #HM05 .method-choice {padding:20px 12px}
+#app #main #HM05 .method-label {font-size:24px}
+}
+@media(max-width:760px){
+#app {--breath:52px}
+body.concept-mari #app #main :is(#HM02,#HM03,#HM04,#HM07_VIDEO,#HM08,#HM11,#HM_SESSION,#HM05,#HM_CREDENTIALS,#HM06,#HM07_TEXT,#HM10) h2 {font-size:clamp(34px,7.8vw,46px)!important;margin-bottom:24px!important}
+#app #main #HM04 .therapy-steps {grid-template-columns:100%;gap:16px}
+#app #main #HM04 .sculpture {width:min(74vw,310px);margin:auto}
+#app #main #HM04 .therapy-steps li {grid-template-columns:33px 1fr;gap:8px 10px;padding-block:16px}
+#app #main #HM04 .step-number {width:30px;height:30px}
+#app #main #HM04 .therapy-steps p {font-size:15px}
+#app #main #HM05 .therapy-methods {grid-template-columns:1fr;gap:0}
+#app #main #HM05 .method-choice {display:grid;grid-template-columns:36px 1fr 22px;gap:14px;align-items:center;min-height:84px;padding:14px}
+#app #main #HM05 .method-arrow {position:static;font-size:22px}
+#app #main #HM05 .therapy-icon {width:30px;height:30px}
+#app #main #HM06 .silk-price {width:50%;height:112px;top:-23px;right:-10%;opacity:.6}
+#app #main #HM06 .rates {margin-top:8px}
+#app #main #HM03 .intro-media {box-shadow:8px 9px 0 #e7d4be;transform:none}
+#app #main #HM01 .principles {padding-block:20px}
+#app #main #HM01 .principles strong {font-size:22px}
+}
+@media(max-width:600px){
+#app #main #HM02 .home-topic-grid {gap:8px!important}
+body #app #main #HM02 .home-topic-grid>.topic-card:nth-child(n) {display:grid!important;grid-template-columns:65% 35%!important;min-height:90px!important;align-items:center!important;padding:12px 0 12px 14px!important;isolation:isolate;overflow:hidden!important;background:#f6eee4!important}
+#app #main #HM02 .topic-card .topic-plate,#app #main #HM02 .topic-card .topic-scene-frame,#app #main #HM02 .topic-card .topic-scene {display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:72% center!important;filter:none!important;opacity:1!important;transform:none!important}
+#app #main #HM02 .topic-plate {z-index:-1;mask-image:linear-gradient(90deg,transparent 30%,#000 69%)}
+#app #main #HM02 .topic-card .topic-copy {position:relative!important;display:block!important;width:auto!important;grid-column:1;z-index:1}
+#app #main #HM02 .topic-card strong {font:600 21px/1.04 var(--display)!important}
+#app #main #HM02 .topic-card::after {display:none!important}
+body #app #main #HM01 .hero-story h1 {font-size:clamp(36px,7.55vw,45px)!important}
+#app #main #HM01 .hero-story .primary {font-size:14px!important}
+#app #main #HM01 .hero-kind {font-size:10px;gap:8px;letter-spacing:.12em}
+#app #main #HM01 .hero-kind::before {width:22px}
+#app #main #HM01 .hero-facts {margin-top:8px}
+#app #main #HM01 .hero-meta {font-size:14px}
+#app #main #HM01 .hero-facts a {font-size:12px}
+}
+@media(max-width:449px){
+body #app #main #HM01 .hero-story h1 {font-size:clamp(47px,13vw,60px)!important;line-height:.91!important;letter-spacing:-.04em!important}
+#app #main #HM01 .silk-hero {width:100%;height:17%;bottom:0;left:0}
+#app #main #HM01 .hero-story {padding-bottom:6px}
+#app #main #HM01 .hero-story p {font-size:16px;line-height:1.5}
+#app #main #HM01 .hero-facts {gap:0 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+#app .in-light {animation:lift-in .76s cubic-bezier(.2,.72,.2,1) var(--delay,0ms) backwards}
+@keyframes lift-in {from {opacity:.25;translate:0 16px}to{opacity:1;translate:0 0}}
+#app #HM01 h1 em {display:inline-block;animation:ink-arrival 1s cubic-bezier(.16,.75,.22,1) both}
+@keyframes ink-arrival {from{clip-path:inset(0 100% -30% -12%)}to{clip-path:inset(0 -20% -30% -12%)}}
+}
+@media(prefers-reduced-motion:reduce){#app * {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the thread on the edge of the paper, below the portrait. */
+#app #main #HM01 .silk-hero {width:65%;height:20%;bottom:-6%;opacity:.92}
+#app #main .silk-control {position:absolute;z-index:4;right:3.5%;bottom:3%;display:grid;place-items:center;width:42px;height:42px;min-height:0;min-width:0;border:1px solid #63332245;border-radius:50%;background:#fffaf0ea;color:#643826;padding:0;cursor:pointer;transition:scale .3s}
+#app #main .silk-control:hover {scale:1.08}
+#app #main #HM04 .silk-control {right:0;bottom:0;background:transparent;color:#ffe4bd;border-color:#ffe4bd80}
+#app #main #HM04 .therapy-steps li .step-number {color:#ffd2a1!important;-webkit-text-fill-color:#ffd2a1!important}
+#app #main #HM04 .therapy-steps li.chosen .step-number {color:#183d36!important;-webkit-text-fill-color:#183d36!important}
+#app #main #HM04 .therapy-steps h3 button::after {content:none}
+body.concept-mari #app #main #HM03 ~ #HM11:has(+ #HM_SESSION) {padding-bottom:var(--breath)!important}
+body.concept-mari #app #main #HM03 ~ #HM11 + #HM_SESSION {padding-block:var(--breath)!important}
+body.concept-mari #app #main #HM03 ~ #HM05 {padding-top:var(--breath)!important}
+body.concept-mari #app #main #HM06 + #HM07_TEXT {padding-block:var(--breath)!important}
+body.concept-mari #app #main #HM06 + #HM07_TEXT>.inside>h2 {position:static!important;inset:auto!important;margin:0 0 36px!important;transform:none!important}
+#app #main #HM03 .intro-copy {padding-block:16px}
+#app #main #HM02 .topic-card:focus-visible {outline-offset:3px!important}
+@media(min-width:901px) and (max-width:1180px){
+ #app #main #HM01 .hero-story {padding-block:18px}
+ #app #main #HM01 .silk-hero {width:54%;height:16%;bottom:0}
+}
+@media(max-width:900px){
+ #app #main #HM01 .silk-hero {width:46%;height:17%;bottom:-2%}
+ #app #main #HM01 .silk-control {bottom:3%;width:36px;height:36px}
+}
+@media(max-width:449px){
+ #app #main #HM01 .silk-hero {width:100%;height:10%;bottom:-2%}
+ #app #main #HM01 .silk-control {bottom:2%}
+}
+@media(prefers-reduced-motion:reduce){#app #main .silk-control {display:none}}
+@media(max-width:600px){
+ #app #main #HM02 .topic-plate {mask-image:linear-gradient(90deg,transparent 42%,#0003 58%,#000 73%)}
+ #app #main #HM02 .topic-card .topic-copy {overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ body #app #main #HM02 .home-topic-grid>.topic-card:nth-child(n) {padding-left:10px!important;grid-template-columns:61% 39%!important}
+ #app #main #HM02 .topic-card strong {font-size:19px!important}
+}
