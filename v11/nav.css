@@ -1,0 +1,58 @@
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(15px,2vw,46px);font-size:clamp(13px,1.02vw,19px);line-height:1.3}
+.nav>a,.nav-disclosure{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;white-space:nowrap}
+.nav>a:after,.nav-disclosure:after,.footer a:not(.social-link):after{position:absolute;content:'';bottom:6px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav>a:hover:after,.nav-disclosure:is(:hover,[aria-expanded=true]):after,.nav>a.current:after,.footer a:hover:after{transform:scaleX(1)}
+.nav-disclosure span{font-size:0;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.nav-disclosure[aria-expanded=true] span{transform:rotate(225deg)}
+.menu-toggle{display:none}
+.subnav{position:absolute;top:100%;left:0;right:0;background:var(--ivory);color:var(--ink);box-shadow:0 8px 0 #221c1612;overflow-y:auto;overscroll-behavior:contain;max-height:calc(95dvh - var(--nav));padding:clamp(24px,3vw,60px) var(--gutter);animation:open .35s var(--ease);font-size:clamp(14px,1.04vw,18px)}
+.mega-grid{columns:4;column-gap:4vw}
+.mega-group{break-inside:avoid;padding:0 0 24px}
+.mega-group h3{margin-bottom:10px;font-size:clamp(23px,1.95vw,36px);line-height:1.08}
+.subnav a{display:block;padding:5px 0}
+.subnav a:hover,.subnav a:focus-visible{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.mega-guide{padding-top:16px;border-top:1px solid var(--hair);font-weight:600}
+#work-menu{display:flex;gap:3vw;justify-content:center}
+
+@media(max-width:1110px){.nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--nav));overflow:auto;overscroll-behavior:contain;background:var(--ivory);color:var(--ink);padding:12px var(--gutter) 32px;box-shadow:0 22px 40px #0d293950}
+.nav.open{display:block;animation:open .28s var(--ease)}
+.nav>a,.nav-disclosure{display:flex;width:100%;font-size:18px;justify-content:space-between;min-height:54px;border-bottom:1px solid var(--hair)}
+.subnav,#work-menu{display:block;position:static;max-height:none;box-shadow:none;padding:22px 0;overflow:visible}
+.mega-grid{columns:2}
+.menu-toggle{display:flex;align-items:center;justify-content:center;order:3;gap:12px;height:44px;font-size:14px}
+.menu-toggle i{width:26px;height:9px;border-block:1px solid}
+.menu-toggle[aria-expanded=true] i{height:1px;transform:rotate(45deg);border-bottom:0}
+.menu-toggle[aria-expanded=true] i:after{content:'';display:block;width:100%;height:1px;background:currentColor;transform:rotate(-90deg)}
+.header-book{margin-left:auto}
+}.site-header,.paper-header{position:sticky;top:0;z-index:90;background:var(--ivory);color:var(--ink)}
+.header-inner,.paper-header{display:flex;align-items:center;justify-content:space-between;margin:0 var(--gutter);height:var(--nav);gap:22px;border-bottom:1px solid;transition:height .35s var(--ease)}
+.mari-signature{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.monogram{width:clamp(55px,4.7vw,87px);height:auto;color:var(--ink);transition:color .3s}
+.logo:hover .monogram{color:var(--accent)}
+.header-profession{font-size:clamp(11px,.88vw,17px);line-height:1.28;letter-spacing:-.02em}
+.profession-title{display:block}
+.header-book{min-height:44px;padding:13px 22px;gap:26px;font-size:clamp(14px,1vw,19px)}
+.header-book:hover{background:#161513}
+.nav{font-weight:550}
+.nav-disclosure[aria-expanded=true]{color:var(--accent)}
+.subnav{border-bottom:1px solid}
+.nav>a:after,.nav-disclosure:after{background:var(--accent)}
+@media(min-width:1111px){.menu-toggle{display:none}.nav{gap:clamp(18px,2.1vw,44px)}}
+@media(max-width:1110px){
+ .nav.open{box-shadow:0 12px 22px #241a141c}
+ .site-header .subnav{border:0}
+}
+@media(max-width:760px){
+ .menu-toggle{width:32px}
+ .menu-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .header-inner,.paper-header{gap:12px}
+ .monogram{width:44px}
+ .mari-signature{gap:9px}
+ .header-profession{font-size:10px}
+ .header-book{min-height:38px;gap:14px;padding:10px 12px;font-size:13px}
+ .header-book:after{width:12px}
+ .mega-grid{columns:1}
+ .menu-toggle i{width:23px}
+}
+@media(max-width:425px){.header-profession{max-width:92px;font-size:9.8px}.header-book{gap:10px}.header-inner{gap:6px}}
+@media(max-width:358px){.header-book:after{display:none}.header-book{padding-inline:9px;font-size:12px}.menu-toggle{width:26px}.mari-signature{gap:7px}.header-profession{font-size:9px;max-width:74px}.monogram{width:39px}}
